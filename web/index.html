@@ -5,12 +5,12 @@
 <style>
 /* Layout: flow map on the left, a live phone in the middle, notes on what this screen does on the right. */
 :root{
-  --pg:#EBF2EF; --pg2:#FFFFFF; --ink:#12302B; --mut:#5A6F6A; --line:#D3DFDB; --acc:#0B7A6E; --acc2:#D9861A; --chip:#DEEAE6;
+  --pg:#EEF6F0; --pg2:#FFFFFF; --ink:#12302B; --mut:#5A6F6A; --line:#D3DFDB; --acc:#03A62C; --acc2:#D9861A; --chip:#E1EFE4;
   --disp:"Bricolage Grotesque",Figtree,system-ui,sans-serif;
   --ui:Figtree,"Noto Sans Telugu","Noto Sans Devanagari",system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pg:#0D1715;--pg2:#14211E;--ink:#E3EEEA;--mut:#93A9A3;--line:#25352F;--acc:#4CC3B2;--acc2:#F2B04F;--chip:#1C2B27;color-scheme:dark}}
-:root[data-theme="dark"]{--pg:#0D1715;--pg2:#14211E;--ink:#E3EEEA;--mut:#93A9A3;--line:#25352F;--acc:#4CC3B2;--acc2:#F2B04F;--chip:#1C2B27;color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pg:#0D1715;--pg2:#14211E;--ink:#E3EEEA;--mut:#93A9A3;--line:#25352F;--acc:#4FD06F;--acc2:#F2B04F;--chip:#1C2B27;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#0D1715;--pg2:#14211E;--ink:#E3EEEA;--mut:#93A9A3;--line:#25352F;--acc:#4FD06F;--acc2:#F2B04F;--chip:#1C2B27;color-scheme:dark}
 html,body{height:100%}
 body{background:var(--pg);color:var(--ink);font-family:var(--ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
 *{box-sizing:border-box}
@@ -19,7 +19,7 @@ button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:16px 12px}
 .brandmark{display:flex;align-items:center;gap:10px;margin-right:auto}
-.brandmark .lg{width:34px;height:34px;border-radius:11px;background:radial-gradient(circle at 34% 30%,#FFE2A6 0,#F6B04A 20%,#20B19C 55%,#0B7A6E);display:grid;place-items:center}
+.brandmark .lg{width:34px;height:34px;border-radius:11px;background:radial-gradient(circle at 34% 30%,#FFE2A6 0,#F6B04A 20%,#2DBF57 55%,#03A62C);display:grid;place-items:center}
 .brandmark h1{font-family:var(--disp);font-weight:800;font-size:22px;margin:0;letter-spacing:-.01em}
 .brandmark small{display:block;color:var(--mut);font-size:12px;font-weight:500}
 .ctl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
@@ -61,7 +61,7 @@ button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .phone{width:360px;height:760px;border-radius:48px;background:#0B1211;padding:10px;box-shadow:0 30px 60px rgba(8,40,36,.25),inset 0 0 0 2px #2A3533}
 .phone.tab{width:680px;height:460px;border-radius:30px;padding:14px}
 .screen{
-  --t9:#063F39;--t7:#0B7A6E;--t5:#16A390;--t1:#D9F0EA;--t0:#F2F8F6;
+  --t9:#0B4D1E;--t7:#03A62C;--t5:#22B84A;--t1:#DDF4E3;--t0:#F3FAF5;
   --mg:#F2A33A;--mg1:#FFF0D9;--rd:#D63B2F;--rd1:#FCE6E3;
   --ai:#15302B;--am:#5E716D;--al:#E2EAE7;
   position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--t0);display:flex;flex-direction:column;color:var(--ai);font-family:var(--ui)}
@@ -113,8 +113,8 @@ button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .tag.t{background:var(--t1);color:var(--t9)}.tag.m{background:var(--mg1);color:#8A4D00}.tag.r{background:var(--rd1);color:#A2241B}.tag.g{background:var(--al);color:var(--am)}.tag.l{background:#E9E6FC;color:#4B3FB5}
 .ms{font-family:'Material Symbols Rounded';font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;flex:none;user-select:none;vertical-align:middle;overflow:hidden}
 .ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
-.i-mint,.i-peach,.i-lav,.i-sky,.i-rose,.i-sun{background:#EDF4F2;color:#0B6A5F}
-.hg .i-mint{background:#D9F0EA;color:#0B6A5F}.hg .i-peach{background:#FDE9D7;color:#A8500F}.hg .i-sky{background:#E1ECF8;color:#2A5F9E}.hg .i-lav{background:#ECE9F8;color:#4F45A8}
+.i-mint,.i-peach,.i-lav,.i-sky,.i-rose,.i-sun{background:#EAF5EC;color:#04822A}
+.hg .i-mint{background:#DDF4E3;color:#04822A}.hg .i-peach{background:#FDE9D7;color:#A8500F}.hg .i-sky{background:#E1ECF8;color:#2A5F9E}.hg .i-lav{background:#ECE9F8;color:#4F45A8}
 .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 52% 56%),hsl(calc(var(--h) + 28) 58% 40%));flex:none}
 .li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--al);font-size:14px}
 .li:last-child{border-bottom:0}
@@ -125,10 +125,10 @@ button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .me{display:flex;justify-content:flex-end}
 .me .bb{background:var(--t7);color:#fff;padding:10px 13px;border-radius:18px 4px 18px 18px;font-size:14px;line-height:1.42;max-width:82%}
 .me .tr{display:block;font-size:12px;color:rgba(255,255,255,.75);margin-top:3px}
-.mo{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFE2A6 0,#F6B04A 20%,#20B19C 55%,#0B7A6E);flex:none}
+.mo{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFE2A6 0,#F6B04A 20%,#2DBF57 55%,#03A62C);flex:none}
 .orb{position:relative;width:var(--s);height:var(--s);margin:0 auto;flex:none}
-.orb span{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFE6B0 0,#F6B04A 17%,#22B39E 50%,#0B7A6E 76%,#065049 100%);box-shadow:0 18px 40px rgba(11,122,110,.35),inset -8px -12px 26px rgba(0,0,0,.16)}
-.orb i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(22,163,144,.45);opacity:0}
+.orb span{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFE6B0 0,#F6B04A 17%,#2DBF57 50%,#03A62C 76%,#0A5A22 100%);box-shadow:0 18px 40px rgba(3,166,44,.35),inset -8px -12px 26px rgba(0,0,0,.16)}
+.orb i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(34,184,74,.45);opacity:0}
 .orb.live i{animation:ring 2.6s ease-out infinite}
 .orb.live i+i{animation-delay:1.3s}
 .orb.live span{animation:breathe 2.6s ease-in-out infinite}
@@ -143,17 +143,17 @@ button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .tb{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10.5px Figtree,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif;color:var(--am);background:none;border:0;cursor:pointer;width:62px;position:relative}
 .tb.on{color:var(--t7)}
 .tb .bd{position:absolute;top:-3px;right:14px;min-width:16px;height:16px;border-radius:8px;background:var(--rd);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px}
-.tmic{width:60px;height:60px;border-radius:50%;margin-top:-28px;border:4px solid #fff;background:radial-gradient(circle at 34% 30%,#FFE2A6 0,#F6B04A 18%,#20B19C 55%,#0B7A6E);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(11,122,110,.35);cursor:pointer}
+.tmic{width:60px;height:60px;border-radius:50%;margin-top:-28px;border:4px solid #fff;background:radial-gradient(circle at 34% 30%,#FFE2A6 0,#F6B04A 18%,#2DBF57 55%,#03A62C);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(3,166,44,.35);cursor:pointer}
 .tgl{width:46px;height:28px;border-radius:14px;background:var(--t7);position:relative;flex:none;border:0;cursor:pointer}
 .tgl::after{content:"";position:absolute;top:3px;left:21px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
 .tgl.off{background:#C9D3D1}.tgl.off::after{left:3px}
 .seg{display:flex;background:var(--al);border-radius:15px;padding:3px}
 .seg button{flex:1;height:40px;border:0;border-radius:12px;background:transparent;font:700 13px Figtree,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif;color:var(--am);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .seg .on{background:#fff;color:var(--t9);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.hero{background:linear-gradient(150deg,#109583 0%,#0B7A6E 45%,#06524A 100%);color:#fff;border-radius:26px;padding:18px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(150deg,#1DB34A 0%,#03A62C 45%,#0A5A22 100%);color:#fff;border-radius:26px;padding:18px;position:relative;overflow:hidden}
 .screen.doc .hero{background:linear-gradient(150deg,#5361D6,#3B47B0 50%,#252E86)}
 .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(246,176,74,.45),transparent 70%)}
-.idc{background:linear-gradient(140deg,#0E8C7E 0%,#0A6C61 55%,#06463F 100%);color:#fff;border-radius:22px;padding:16px 16px 14px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(6,70,63,.3)}
+.idc{background:linear-gradient(140deg,#0E8C7E 0%,#0A6C61 55%,#064A1F 100%);color:#fff;border-radius:22px;padding:16px 16px 14px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(6,70,63,.3)}
 .idc::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 110% -10%,rgba(255,255,255,.07) 0 2px,transparent 2px 14px)}
 .idc>*{position:relative}
 .idc .num{font:800 21px/1 Figtree,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -293,14 +293,14 @@ const prog=(k,n=6)=>`<div class="prog">${Array.from({length:n},(_,i)=>`<i class=
 const listen=(txt)=>{txt=txt||('Listening… '+LN());return `<div class="card" style="flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-radius:30px"><span class="mo" style="width:36px;height:36px"></span><div class="g" style="color:var(--t7)">${wave(16)}</div><span class="sm" style="font-weight:700">${txt}</span></div>`};
 const tabs=a=>`<div class="tabs"><button class="tb ${a==='home'?'on':''}" data-go="G1">${ic('home',22)}Home</button><button class="tb ${a==='visits'?'on':''}" data-go="M1">${ic('cal',22)}Visits</button><button class="tmic" data-go="A1" aria-label="Talk to Aarogya">${ic('mic',24,2.2)}</button><button class="tb ${a==='rec'?'on':''}" data-go="M2">${ic('file',22)}Records</button><button class="tb ${a==='me'?'on':''}" data-go="M4">${ic('user',22)}Me</button></div>`;
 const dtabs=a=>`<div class="tabs"><button class="tb ${a==='today'?'on':''}" data-go="DB1">${ic('cal',22)}Today</button><button class="tb ${a==='pts'?'on':''}" data-go="DE4">${ic('users',22)}Patients</button><button class="tb ${a==='al'?'on':''}" data-go="DE1">${ic('bell',22)}Alerts<span class="bd">1</span></button><button class="tb ${a==='pro'?'on':''}" data-go="DA2">${ic('user',22)}Profile</button></div>`;
-function qr(seed,px=110,fg='#0B2E2A'){const n=25;let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280};let o='';const fin=(x,y)=>{o+=`<rect x="${x}" y="${y}" width="7" height="7" fill="${fg}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${fg}"/>`};for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!f&&r()>.5)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${fg}"/>`}fin(0,0);fin(n-7,0);fin(0,n-7);return `<svg width="${px}" height="${px}" viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges" aria-label="QR code"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/>${o}</svg>`}
-function map(h=150,pins=[],route=false,meAt=null){return `<div class="map" style="height:${h}px"><svg viewBox="0 0 324 ${h}" preserveAspectRatio="none"><rect width="324" height="${h}" fill="#E2EEE8"/><rect x="18" y="14" width="60" height="40" rx="8" fill="#D2E7DC"/><rect x="170" y="${h-56}" width="70" height="42" rx="8" fill="#D2E7DC"/><ellipse cx="275" cy="${h*.28}" rx="34" ry="20" fill="#CFE3F3"/><path d="M-10 ${h*.66} C90 ${h*.55} 160 ${h*.86} 334 ${h*.48}" stroke="#fff" stroke-width="11" fill="none"/><path d="M104 -10 L128 ${h+10}" stroke="#fff" stroke-width="8"/><path d="M236 -10 C214 ${h*.4} 262 ${h*.6} 244 ${h+10}" stroke="#fff" stroke-width="7" fill="none"/><path d="M-10 ${h*.22} L334 ${h*.3}" stroke="#F7F3E6" stroke-width="5"/>${route?`<path d="M70 ${h*.72} C120 ${h*.62} 160 ${h*.45} 220 ${h*.32}" stroke="#0B7A6E" stroke-width="4.5" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>`:''}</svg>${meAt?`<span class="me-dot" style="left:${meAt[0]}%;top:${meAt[1]}%"></span>`:''}${pins.map(p=>`<span class="pin" style="left:${p[0]}%;top:${p[1]}%"><b>${p[3]?ic('star',10,0,'#E8961E'):''}${p[2]}</b><i style="background:${p[4]||'#0B7A6E'}"></i></span>`).join('')}</div>`}
+function qr(seed,px=110,fg='#0A2E14'){const n=25;let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280};let o='';const fin=(x,y)=>{o+=`<rect x="${x}" y="${y}" width="7" height="7" fill="${fg}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${fg}"/>`};for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!f&&r()>.5)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${fg}"/>`}fin(0,0);fin(n-7,0);fin(0,n-7);return `<svg width="${px}" height="${px}" viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges" aria-label="QR code"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/>${o}</svg>`}
+function map(h=150,pins=[],route=false,meAt=null){return `<div class="map" style="height:${h}px"><svg viewBox="0 0 324 ${h}" preserveAspectRatio="none"><rect width="324" height="${h}" fill="#E3F1E6"/><rect x="18" y="14" width="60" height="40" rx="8" fill="#D3EBD8"/><rect x="170" y="${h-56}" width="70" height="42" rx="8" fill="#D3EBD8"/><ellipse cx="275" cy="${h*.28}" rx="34" ry="20" fill="#CFE3F3"/><path d="M-10 ${h*.66} C90 ${h*.55} 160 ${h*.86} 334 ${h*.48}" stroke="#fff" stroke-width="11" fill="none"/><path d="M104 -10 L128 ${h+10}" stroke="#fff" stroke-width="8"/><path d="M236 -10 C214 ${h*.4} 262 ${h*.6} 244 ${h+10}" stroke="#fff" stroke-width="7" fill="none"/><path d="M-10 ${h*.22} L334 ${h*.3}" stroke="#F7F3E6" stroke-width="5"/>${route?`<path d="M70 ${h*.72} C120 ${h*.62} 160 ${h*.45} 220 ${h*.32}" stroke="#03A62C" stroke-width="4.5" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>`:''}</svg>${meAt?`<span class="me-dot" style="left:${meAt[0]}%;top:${meAt[1]}%"></span>`:''}${pins.map(p=>`<span class="pin" style="left:${p[0]}%;top:${p[1]}%"><b>${p[3]?ic('star',10,0,'#E8961E'):''}${p[2]}</b><i style="background:${p[4]||'#03A62C'}"></i></span>`).join('')}</div>`}
 const idCard=(sz='')=>`<div class="idc"><div class="row sp" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:10px"><div class="row" style="gap:7px"><span class="mo" style="width:22px;height:22px"></span><span class="lab">Aarogya ID</span></div><div class="num">AR 4821 7730</div><div><b style="font-size:15px">Ravi Kumar</b><div style="font-size:12px;opacity:.85"><span>34</span>${S.sex?` · <span>${S.sex}</span>`:''} · <span>Speaks ${LN()}</span></div></div></div><div class="qr">${qr(77,sz==='big'?96:78)}</div></div></div>`;
 const docAv=(s=46)=>av('AR',265,s);
 
 /* ---------- screens ---------- */
 const FLOWS={
-P:[['O','Onboarding and Aarogya ID','#E8961E'],['G','Home','#0B7A6E'],['A','Tell Aarogya','#16A390'],['B','Find and book','#2A69B8'],['C','Video consult','#5446C2'],['D','Hospital visit, in person','#B95816'],['K','Walk-in kiosk','#A0640B'],['E','After the visit','#0B6A5F'],['F','Reminders and care calls','#2A69B8'],['M','Visits, records, family, me','#5E716D'],['H','Emergency','#D63B2F'],['S','When things go wrong','#8A4D00']],
+P:[['O','Onboarding and Aarogya ID','#E8961E'],['G','Home','#03A62C'],['A','Tell Aarogya','#22B84A'],['B','Find and book','#2A69B8'],['C','Video consult','#5446C2'],['D','Hospital visit, in person','#B95816'],['K','Walk-in kiosk','#A0640B'],['E','After the visit','#04822A'],['F','Reminders and care calls','#2A69B8'],['M','Visits, records, family, me','#5E716D'],['H','Emergency','#D63B2F'],['S','When things go wrong','#8A4D00']],
 D:[['DA','Doctor joins','#3B47B0'],['DB','Today and the brief','#3B47B0'],['DC','Video consult','#5446C2'],['DD','OPD, in person','#B95816'],['DE','Alerts and patients','#2A69B8']]
 };
 const SC={};const ORDER=[];
@@ -547,7 +547,7 @@ ${bar('General Physician near you',{sub:'Madhapur, Hyderabad'})}
 </div>`,{enter:()=>{S.call=false}});
 
 add('B3','B',"A hospital not on Aarogya","When a hospital isn't on Aarogya, the person doesn't have to phone it. Aarogya calls the reception desk and books on their behalf. Ratings and hours come from public listings.",()=>`
-<div style="height:150px;flex:none;background:linear-gradient(160deg,#5B8FC9,#2A69B8);position:relative;display:flex;align-items:flex-start;padding:6px 10px"><button class="ib" data-go="back" style="background:rgba(255,255,255,.9);color:#15302B" aria-label="Back">${ic('back',22,2.2)}</button><div style="position:absolute;right:16px;bottom:-26px">${icon('hosp','i-sky',28,'width:64px;height:64px;border-radius:20px;box-shadow:0 0 0 4px #F2F8F6')}</div></div>
+<div style="height:150px;flex:none;background:linear-gradient(160deg,#5B8FC9,#2A69B8);position:relative;display:flex;align-items:flex-start;padding:6px 10px"><button class="ib" data-go="back" style="background:rgba(255,255,255,.9);color:#15302B" aria-label="Back">${ic('back',22,2.2)}</button><div style="position:absolute;right:16px;bottom:-26px">${icon('hosp','i-sky',28,'width:64px;height:64px;border-radius:20px;box-shadow:0 0 0 4px #F3FAF5')}</div></div>
 <div class="scr" style="gap:12px;padding-top:14px">
  <div><h2 class="h2">Lotus Care Clinic</h2><div class="sm">★ 4.6 (820 reviews) · 2.0 km · Open till 9 PM</div></div>
  <div class="card warm" style="flex-direction:row;gap:12px;align-items:center"><span class="mo" style="width:36px;height:36px"></span><div class="g"><b style="font-size:14px">Not on Aarogya yet</b><div class="sm" style="color:#6B4100">I'll call them, book a slot and send them your summary. You don't have to make the call.</div></div></div>
@@ -679,7 +679,7 @@ ${bar('Waiting for Dr. Anitha')}
 <div class="foot">${B('Prototype: skip to my turn','D4','w','clock')}</div>`);
 
 add('D4','D',"It's your turn","A full-screen alert with the phone ringing, so it gets noticed in a busy corridor. It shows the room number and directions, and nothing else.",()=>`
-<div class="view" style="background:linear-gradient(170deg,#12A08E,#0B7A6E 45%,#06463F);color:#fff;justify-content:center;align-items:center;gap:18px;padding:24px;text-align:center">
+<div class="view" style="background:linear-gradient(170deg,#1FB247,#03A62C 45%,#064A1F);color:#fff;justify-content:center;align-items:center;gap:18px;padding:24px;text-align:center">
  <div class="orb live" style="--s:120px"><i style="border-color:rgba(255,255,255,.5)"></i><i style="border-color:rgba(255,255,255,.5)"></i><span style="background:radial-gradient(circle at 34% 30%,#FFE6B0,#F6B04A 40%,#E8961E)"></span></div>
  <div style="font-size:15px;opacity:.9">Ravi, it's your turn</div>
  <div style="font-size:52px;font-weight:800;line-height:1">Room 204</div>
@@ -739,7 +739,7 @@ add('K4','K',"Kiosk: get updates","Giving a phone number is optional. If given, 
 add('E1','E',"Summary and prescription","The summary and prescription the doctor approved. It can be played aloud in the patient's language, so reading isn't required. Each medicine shows when to take it, not only the dose.",()=>`
 ${bar('From your visit',{sub:'Dr. Anitha Reddy · 6 Dec'})}
 <div class="scr" style="gap:12px">
- <button class="card tint lib" style="flex-direction:row;align-items:center;gap:12px"><span class="ib" style="background:var(--t7);color:#fff">${ic('play',18)}</span><div class="g"><b style="font-size:14px">Listen in ${LN()}</b><div class="sm" style="color:var(--t9)">1 min 10 s</div></div>${wave(12,'still','#0B7A6E')}</button>
+ <button class="card tint lib" style="flex-direction:row;align-items:center;gap:12px"><span class="ib" style="background:var(--t7);color:#fff">${ic('play',18)}</span><div class="g"><b style="font-size:14px">Listen in ${LN()}</b><div class="sm" style="color:var(--t9)">1 min 10 s</div></div>${wave(12,'still','#03A62C')}</button>
  <div class="card" style="gap:6px"><span class="sm" style="font-weight:700">What the doctor said</span><p style="margin:0;font-size:14px;line-height:1.45">Fever and cold for 2 days. Throat a bit red, chest clear. Rest, drink plenty of fluids. Call back if the fever is still there on day 3.</p></div>
  <div class="card" style="gap:2px"><div class="row sp"><span class="sm" style="font-weight:700">Prescription</span><span class="tag g">Signed · Reg. TS/MC/•••</span></div>
   <div class="med">${icon('pill','i-peach',18)}<div class="g"><b>Paracetamol 650 mg</b><div class="sm">1 tablet · morning, afternoon, night · after food · 3 days</div></div></div>
@@ -772,7 +772,7 @@ ${bar('Medicines to your home')}
 add('E4','E',"On the way","Tracking with only the steps that matter, and a number for the delivery partner.",()=>`
 ${bar('Your medicines',{backTo:'G1'})}
 <div class="scr" style="gap:12px">
- ${map(170,[[72,30,'Home',0,'#0B7A6E']],true,[30,70])}
+ ${map(170,[[72,30,'Home',0,'#03A62C']],true,[30,70])}
  <div class="card" style="gap:12px"><div class="st"><span class="dot f">${ic('check',13,2.6)}</span>Order placed · 6:24 PM</div><div class="st"><span class="dot f">${ic('check',13,2.6)}</span>Packed at the pharmacy</div><div class="st"><span class="dot now">${ic('truck',12,2.4)}</span><b>On the way · 12 min</b></div><div class="st wait"><span class="dot">4</span>Delivered</div></div>
  <div class="card" style="flex-direction:row;align-items:center;gap:12px">${av('SK',100,40)}<div class="g"><b style="font-size:14px">Srinivas</b><div class="sm">Delivery partner</div></div><button class="ib" style="background:var(--t1);color:var(--t7)" aria-label="Call">${ic('phone',18)}</button></div>
 </div>
@@ -791,7 +791,7 @@ add('F1','F',"Dose reminder","The reminder can be handled from the lock screen w
 </div>`,{cls:'dk'});
 
 add('F2','F',"Aarogya calls on day 3","Aarogya calls instead of sending a form, because it's a short phone call, not a survey. It shows up as an ordinary incoming call that anyone can answer.",()=>`
-<div class="view" style="background:linear-gradient(170deg,#0F6E64,#082E2A);color:#fff;align-items:center;padding:50px 20px 40px;text-align:center;gap:10px">
+<div class="view" style="background:linear-gradient(170deg,#0A8A2E,#06301A);color:#fff;align-items:center;padding:50px 20px 40px;text-align:center;gap:10px">
  <div style="font-size:14px;opacity:.8">Incoming call</div>
  <div style="padding:24px 0">${orb(130)}</div>
  <div style="font-size:28px;font-weight:800">Aarogya</div><div style="opacity:.85">Day 3 check-in · how's the fever?</div>
@@ -881,7 +881,7 @@ add('H1','H',"This needs help now","Red appears only here. Calling 108 is the on
   <div class="c"><span style="display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--rd);color:#fff;box-shadow:0 0 0 12px var(--rd1)">${ic('alert',40,2.2)}</span></div>
   <h2 class="h2 c" style="font-size:26px;color:#7A1C14">This needs help now</h2>
   <p class="p c">${S.le?`You said: <b style="color:var(--ai)">${S.le.replace(/[<>&]/g,'')}</b>. Please call 108 straight away.`:Lx('మీరు <b style="color:var(--ai)">ఛాతీ నొప్పి, ఊపిరి ఆడటం కష్టంగా ఉంది</b> అని చెప్పారు. వెంటనే 108 కి కాల్ చేయండి.','You said: <b style="color:var(--ai)">chest pain and trouble breathing</b>. Please call 108 straight away.')}</p>
-  ${S.le?`<div class="card" style="flex-direction:row;gap:10px;align-items:center;background:#fff">${ic('check',18,2.4,'#0B7A6E')}<span class="sm">The doctor on duty has been alerted.</span></div>`:''}
+  ${S.le?`<div class="card" style="flex-direction:row;gap:10px;align-items:center;background:#fff">${ic('check',18,2.4,'#03A62C')}<span class="sm">The doctor on duty has been alerted.</span></div>`:''}
  </div>
  <div class="foot">${B('Call 108 now','H2','d','phone')}<button class="lnk" data-go="A3" style="color:var(--am)">I'm OK, I said it by mistake</button></div>
 </div>`);
