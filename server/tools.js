@@ -11,7 +11,7 @@ export const toolDeclarations = [
   },
   {
     name: 'search_hospitals',
-    description: 'Find hospitals near the patient that have the department, best-rated first, with whether Aarogya can book instantly or must phone them. Use after the read-back is confirmed, when the patient is not linked to a hospital.',
+    description: 'Find the doctors of one specialty: at the linked hospital if the patient is linked, otherwise at hospitals nearby, best-rated first, with whether Aarogya can book instantly or must phone them. Use after the read-back is confirmed and you have told them which specialist to see.',
     behavior: 'BLOCKING',
     parameters: { type: 'OBJECT', properties: { department: { type: 'STRING', enum: DEPARTMENT_NAMES } }, required: ['department'] },
   },
@@ -69,6 +69,7 @@ function pickHospital(linked, dept, wanted) {
   const h = [...HOSPITALS].sort((a, b) => b.rating - a.rating).find(has) || HOSPITALS[0];
   return { h, why: `the best-rated hospital near you with ${dept} available today (${h.km} km, rated ${h.rating})` };
 }
+const SPECIALIST = { 'General Medicine': 'general physician', Gastroenterology: 'stomach specialist', Dermatology: 'skin specialist', Gynaecology: "women's health specialist", Orthopaedics: 'bone and joint specialist', Cardiology: 'heart specialist', ENT: 'ear, nose and throat specialist', Paediatrics: "children's doctor", Psychiatry: 'mental health specialist', Neurology: 'nerve and brain specialist', Pulmonology: 'lung specialist' };
 const DOCTORS = {
   'General Medicine': { name: 'Dr. Anitha Reddy', room: 'Room 204, 2nd floor', prefix: 'GM' },
   Gastroenterology: { name: 'Dr. Farhan Ali', room: 'Room 112, 1st floor', prefix: 'GE' },
@@ -127,20 +128,24 @@ export function runTool(sessionId, name, args = {}) {
       const dept = DOCTORS[args.department] ? args.department : 'General Medicine';
       const doc = DOCTORS[dept];
       const { h: hosp, why } = pickHospital(!!intake.linked, dept, args.hospital);
+      const OTHER = { 'Lotus Care Clinic': 'Dr. R. Menon', 'Nirmala Hospital': 'Dr. S. Kulkarni' };
+      const docName = hosp.on_aarogya ? doc.name : (OTHER[hosp.name] || 'the duty doctor');
       if (!hosp.on_aarogya) args.mode = 'in_person';
       clinic.tokens[doc.prefix] = (clinic.tokens[doc.prefix] || 13) + 1;
       const token = `${doc.prefix}-${String(clinic.tokens[doc.prefix]).padStart(3, '0')}`;
       const time = nextSlot(args.mode);
       const ahead = clinic.queue.filter((q) => q.department === dept).length + 2;
-      const brief = { id: `${sessionId}-${token}`, token, department: dept, doctor: doc.name, mode: args.mode, time, complaint: args.complaint_en, facts: args.key_facts_en || [], record: intake.facts.map((f) => ({ kind: f.kind, en: f.text_en, own: f.text_patient })), quote: args.patient_quote || '', patient: { ...intake.patient }, language: intake.language, history: intake.history || null, hospital: hosp.name, linked: !!intake.linked, at: new Date().toISOString(), source: 'aarogya' };
+      const brief = { id: `${sessionId}-${token}`, token, department: dept, doctor: docName, mode: args.mode, time, complaint: args.complaint_en, facts: args.key_facts_en || [], record: intake.facts.map((f) => ({ kind: f.kind, en: f.text_en, own: f.text_patient })), quote: args.patient_quote || '', patient: { ...intake.patient }, language: intake.language, history: intake.history || null, hospital: hosp.name, linked: !!intake.linked, at: new Date().toISOString(), source: 'aarogya' };
       clinic.queue.push(brief);
-      return { status: 'ok', retryable: false, message: hosp.on_aarogya ? 'booked' : 'booked by phoning the hospital reception', booked_by: hosp.on_aarogya ? 'aarogya' : 'phone call', hospital: hosp.name, hospital_area: hosp.area, hospital_km: hosp.km, hospital_rating: hosp.rating, why_this_hospital: why, doctor: doc.name, department: dept, time, token, where: args.mode === 'video' ? 'a video call link is sent to their phone' : `${hosp.name}, ${doc.room}`, people_ahead: ahead };
+      return { status: 'ok', retryable: false, message: hosp.on_aarogya ? 'booked' : 'booked by phoning the hospital reception', booked_by: hosp.on_aarogya ? 'aarogya' : 'phone call', hospital: hosp.name, hospital_area: hosp.area, hospital_km: hosp.km, hospital_rating: hosp.rating, why_this_hospital: why, doctor: docName, department: dept, time, token, where: args.mode === 'video' ? 'a video call link is sent to their phone' : `${hosp.name}, ${doc.room}`, people_ahead: ahead };
     }
     case 'search_hospitals': {
-      const dept = args.department;
-      const list = HOSPITALS.filter((h) => h.departments === 'all' || h.departments.includes(dept)).sort((a, b) => b.rating - a.rating)
-        .map((h) => ({ name: h.name, area: h.area, km: h.km, rating: h.rating, booking: h.on_aarogya ? 'books instantly on Aarogya' : 'not on Aarogya: Aarogya phones the reception to book', next_slot: nextSlot('in_person'), video: !!h.on_aarogya }));
-      return { status: 'ok', retryable: false, message: `${list.length} hospitals found`, department: dept, hospitals: list };
+      const dept = DOCTORS[args.department] ? args.department : 'General Medicine';
+      const pool = intake.linked ? [HOSPITALS[0]] : HOSPITALS;
+      const OTHER = { 'Lotus Care Clinic': 'Dr. R. Menon', 'Nirmala Hospital': 'Dr. S. Kulkarni' };
+      const list = pool.filter((h) => h.departments === 'all' || h.departments.includes(dept)).sort((a, b) => b.rating - a.rating)
+        .map((h) => ({ name: h.name, area: h.area, km: h.km, rating: h.rating, doctor: h.on_aarogya ? DOCTORS[dept].name : `${OTHER[h.name] || 'Duty doctor'} (${dept})`, booking: h.on_aarogya ? 'books instantly on Aarogya' : 'not on Aarogya: Aarogya phones the reception to book', next_slot: nextSlot('in_person'), video: !!h.on_aarogya }));
+      return { status: 'ok', retryable: false, message: `${list.length} found`, department: dept, specialist: SPECIALIST[dept] || dept, linked_only: !!intake.linked, hospitals: list };
     }
     case 'save_profile': {
       intake.patient = { ...intake.patient, name: args.name, name_latin: args.name_latin, age: args.age, sex: args.sex, for_family: args.for_family };

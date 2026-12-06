@@ -37,21 +37,30 @@ export function briefText(b) {
   return `${who}${p.age ? ', ' + p.age : ''}${sex}. Speaks ${LANG_EN[b.language] || 'English'}. ${b.mode === 'video' ? 'Video consult' : 'Clinic visit'} at ${b.time}, token ${b.token}. Main complaint: ${b.complaint}. ${lines.length ? lines.join(' ') : (b.facts || []).join('. ') + '.'} No red flags reported.${hist}`;
 }
 const audioCache = new Map();
-app.get('/api/brief-audio', async (q, r) => {
-  const b = clinic.queue.find((x) => x.id === q.query.id); if (!b) return r.status(404).end();
-  if (audioCache.has(b.id)) return r.type('audio/wav').send(audioCache.get(b.id));
-  try {
+const audioPending = new Map();
+async function makeBriefAudio(b) {
+  if (audioCache.has(b.id)) return audioCache.get(b.id);
+  if (audioPending.has(b.id)) return audioPending.get(b.id);
+  const job = (async () => {
     const chunks = []; let done = false;
-    const s = await openLive({ systemInstruction: 'You read short clinical briefs aloud to a doctor. Read the text you are given exactly as written, calmly and clearly, at a steady pace, with a natural Indian English accent. Add nothing.', tools: [], handlers: { onMessage: (m) => { const sc = pick(m, 'serverContent'); if (sc) { for (const p of sc.modelTurn?.parts || []) if (p.inlineData?.data) chunks.push(Buffer.from(p.inlineData.data, 'base64')); if (sc.turnComplete && chunks.length) done = true; } } } });
+    const s = await openLive({ systemInstruction: 'You read short clinical briefs aloud to a doctor. Read the text you are given exactly as written, calmly and clearly, at a steady pace, with a natural Indian English accent. Add nothing.', tools: [], languageCode: 'en-IN', handlers: { onMessage: (m) => { const sc = pick(m, 'serverContent'); if (sc) { for (const p of sc.modelTurn?.parts || []) if (p.inlineData?.data) chunks.push(Buffer.from(p.inlineData.data, 'base64')); if (sc.turnComplete && chunks.length) done = true; } } } });
     s.sendText(briefText(b));
-    for (let i = 0; i < 100 && !done; i++) await new Promise((res) => setTimeout(res, 200));
+    for (let i = 0; i < 150 && !done; i++) await new Promise((res) => setTimeout(res, 200));
     s.close();
-    const pcm = Buffer.concat(chunks); const h = Buffer.alloc(44);
+    const pcm = Buffer.concat(chunks); if (!pcm.length) throw new Error('no audio');
+    const h = Buffer.alloc(44);
     h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVE', 8); h.write('fmt ', 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(24000, 24); h.writeUInt32LE(48000, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
     const wav = Buffer.concat([h, pcm]); audioCache.set(b.id, wav);
     console.log(`[brief] ${b.token} audio ${(pcm.length / 48000).toFixed(1)} s`);
-    r.type('audio/wav').send(wav);
-  } catch (e) { console.error('[brief] failed', e.message); r.status(500).end(); }
+    return wav;
+  })().finally(() => audioPending.delete(b.id));
+  audioPending.set(b.id, job); return job;
+}
+export const warmBrief = (b) => makeBriefAudio(b).catch((e) => console.error('[brief] warm failed', e.message));
+app.get('/api/brief-audio', async (q, r) => {
+  const b = clinic.queue.find((x) => x.id === q.query.id); if (!b) return r.status(404).end();
+  try { const wav = await makeBriefAudio(b); r.set('Cache-Control', 'no-store').type('audio/wav').send(wav); }
+  catch (e) { console.error('[brief] failed', e.message); r.status(500).end(); }
 });
 app.get('/api/brief-text', (q, r) => { const b = clinic.queue.find((x) => x.id === q.query.id); r.json({ text: b ? briefText(b) : '' }); });
 app.get('/api/config', (_q, r) => r.json({ model: config.model, location: config.location, price: config.price, usdInr: config.usdInr }));
@@ -171,6 +180,7 @@ wss.on('connection', async (browser, req) => {
         const result = runTool(sid, c.name, c.args || {});
         send({ t: 'tool', id: c.id, name: c.name, args: c.args || {}, result, ms: Date.now() - s });
         console.log(`[${sid}] tool ${c.name} ${JSON.stringify(c.args || {}).slice(0, 160)}`);
+        if (c.name === 'book_visit' && result.token) { const bk = clinic.queue[clinic.queue.length - 1]; if (bk && bk.hospital === 'Sanjeevani Hospital') warmBrief(bk); }
         return { id: c.id, name: c.name, response: result };
       });
       live.sendToolResponse(responses);
