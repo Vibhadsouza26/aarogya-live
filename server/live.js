@@ -30,7 +30,7 @@ export async function resolveProject() {
  * Open a Live session. Resolves once the server has sent setupComplete.
  * handlers: { onMessage(msg), onClose(code, reason) }
  */
-export async function openLive({ systemInstruction, tools, voice = config.voice, handlers, extraSetup = {}, languageCode = null }) {
+export async function openLive({ systemInstruction, tools, voice = config.voice, handlers, extraSetup = {}, languageCode = null, transcriptionLanguages = null }) {
   const project = await resolveProject();
   const token = await accessToken();
   const host = `${config.location}-aiplatform.googleapis.com`;
@@ -47,7 +47,7 @@ export async function openLive({ systemInstruction, tools, voice = config.voice,
       },
       systemInstruction: { parts: [{ text: systemInstruction }] },
       tools: tools?.length ? [{ functionDeclarations: tools }] : undefined,
-      inputAudioTranscription: {},
+      inputAudioTranscription: transcriptionLanguages?.length ? { languageCodes: transcriptionLanguages } : {},
       outputAudioTranscription: {},
       contextWindowCompression: { triggerTokens: 20000, slidingWindow: { targetTokens: 4000 } },
       ...extraSetup,

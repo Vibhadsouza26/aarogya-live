@@ -17,18 +17,18 @@ const schema = {
     patient_name_latin: { type: 'STRING', nullable: true },
     age: { type: 'STRING', nullable: true },
     phone: { type: 'STRING', nullable: true },
-    language: { type: 'STRING', nullable: true },
+    language: { type: 'STRING', nullable: true, enum: ['hi-IN', 'te-IN', 'ta-IN', 'kn-IN', 'mr-IN', 'bn-IN', 'ml-IN', 'gu-IN', 'pa-IN', 'or-IN', 'ur-IN', 'en-IN'] },
   },
   required: ['new_facts', 'patient_name', 'patient_name_latin', 'age', 'phone', 'language'],
 };
 
-export async function scribe({ transcript, record }) {
+export async function scribe({ transcript, record, appLanguage = 'en-IN' }) {
   const project = await resolveProject();
   const token = await accessToken();
   const t0 = Date.now();
   const body = {
     systemInstruction: { parts: [{ text: INSTRUCTIONS }] },
-    contents: [{ role: 'user', parts: [{ text: `Current record:\n${JSON.stringify(record)}\n\nConversation so far:\n${transcript}` }] }],
+    contents: [{ role: 'user', parts: [{ text: `The patient chose ${appLanguage} in the app. Speech recognition sometimes mislabels or mistranslates a few words (for example into a foreign language); ignore such fragments and never record a fact you cannot tie to what the patient clearly said.\n\nCurrent record:\n${JSON.stringify(record)}\n\nConversation so far:\n${transcript}` }] }],
     generationConfig: { responseMimeType: 'application/json', responseSchema: schema, temperature: 0, thinkingConfig: { thinkingLevel: 'LOW' } },
   };
   const r = await fetch(`https://aiplatform.googleapis.com/v1/projects/${project}/locations/global/publishers/google/models/${MODEL}:generateContent`, {

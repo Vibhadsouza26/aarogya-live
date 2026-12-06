@@ -520,7 +520,7 @@ add('A1','A',"Talk to Aarogya (live)","This screen is live: the patient talks to
 </div>
 <div class="foot"><div class="row"><button class="btn s" data-act="noise" id="lvNoise" style="flex:1;width:auto">${ic('users',18,2)}<span>Clinic noise: off</span></button><button class="btn d" data-act="end" style="width:auto;flex:none;padding:0 18px">${ic('callend',18,2)}<span>End</span></button></div><div class="c sm" style="margin-top:4px">Speak any language · interrupt any time</div></div>`,{enter:v=>liveStart(v),act:{talk:v=>liveStart(v),noise:(v,el)=>{AarogyaLive.setNoise(!AarogyaLive.noiseOn);el.querySelector('span:not(.ms)').textContent='Clinic noise: '+(AarogyaLive.noiseOn?'on':'off')},end:()=>{AarogyaLive.stop();go('G1')}}});
 
-const LANGN={'hi-IN':'हिन्दी','te-IN':'తెలుగు','kn-IN':'ಕನ್ನಡ','ta-IN':'தமிழ்','en-IN':'English','en-US':'English','mr-IN':'मराठी','bn-IN':'বাংলা'};
+const LANGN={'hi-IN':'हिन्दी','te-IN':'తెలుగు','kn-IN':'ಕನ್ನಡ','ta-IN':'தமிழ்','en-IN':'English','mr-IN':'मराठी','bn-IN':'বাংলা','ml-IN':'മലയാളം','gu-IN':'ગુજરાતી','pa-IN':'ਪੰਜਾਬੀ','or-IN':'ଓଡ଼ିଆ','ur-IN':'اردو'};
 function liveStart(v){
  const $v=id=>document.getElementById(id);
  let pB=null,aB=null,afterTurn=null,lat=[];
@@ -546,7 +546,7 @@ function liveStart(v){
    case 'scribe':
     for(const f of m.added||[]){const c=document.createElement('span');c.className='chip';c.style.height='28px';c.style.fontSize='12px';c.textContent=f.text_patient||f.text_en;$v('lvChips').appendChild(c)}
     if(m.name)S.lname=m.name;
-    if(m.language){const e=$v('lvLang');if(e)e.innerHTML=ic('globe',12,2)+' '+(LANGN[m.language]||m.language)}
+    if(m.language&&LANGN[m.language]){const e=$v('lvLang');if(e)e.innerHTML=ic('globe',12,2)+' '+LANGN[m.language]}
     break;
    case 'tool':
     if(m.name==='lookup_patient')toast(ic('search',14,2)+' Records checked · lookup_patient');

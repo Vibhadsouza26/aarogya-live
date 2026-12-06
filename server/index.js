@@ -26,6 +26,7 @@ app.get('/api/health', (_q, r) => r.json({ ok: true, model: config.model, locati
 app.get('/api/clinic', (_q, r) => r.json({ queue: [...clinic.queue].reverse(), alerts: [...clinic.alerts].reverse() }));
 
 // The doctor's spoken brief: Gemini Live reads a short English summary aloud (same Kore voice). Cached per booking.
+export const BCP = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', kn: 'kn-IN', mr: 'mr-IN', bn: 'bn-IN', ml: 'ml-IN', gu: 'gu-IN', pa: 'pa-IN', or: 'or-IN', ur: 'ur-IN' };
 const LANG_EN = { 'hi-IN': 'Hindi', 'te-IN': 'Telugu', 'kn-IN': 'Kannada', 'ta-IN': 'Tamil', 'en-IN': 'English', 'mr-IN': 'Marathi', 'bn-IN': 'Bengali', 'ml-IN': 'Malayalam', 'gu-IN': 'Gujarati', 'pa-IN': 'Punjabi', 'ur-IN': 'Urdu' };
 export function briefText(b) {
   const p = b.patient || {}; const who = p.name_latin || (/^[\x00-\x7F]+$/.test(p.name || '') ? p.name : 'The patient');
@@ -111,6 +112,7 @@ wss.on('connection', async (browser, req) => {
       tools: onboard ? onboardingTools : toolDeclarations,
       voice,
       languageCode: onboard ? ({ en: 'en-IN', hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', mr: 'mr-IN' }[appLang] || null) : null,
+      transcriptionLanguages: [...new Set([BCP[appLang] || 'en-IN', 'en-IN'])],
       handlers: {
         onMessage: (m) => handle(m),
         onClose: (code, reason) => { send({ t: 'closed', code, reason }); try { browser.close(); } catch {} },
@@ -138,7 +140,7 @@ wss.on('connection', async (browser, req) => {
     try {
       const transcript = lines.map((l) => `${l.who}: ${l.text.trim()}`).join('\n');
       const rec = intakeOf(sid);
-      const { out, ms, usage, model } = await scribe({ transcript, record: { facts: rec.facts.map((f) => f.text_en), patient: rec.patient } });
+      const { out, ms, usage, model } = await scribe({ transcript, record: { facts: rec.facts.map((f) => f.text_en), patient: rec.patient }, appLanguage: BCP[appLang] || 'en-IN' });
       const { added, phone, record } = applyScribe(sid, out);
       send({ t: 'scribe', model, ms, added, name: out.patient_name, phone, language: out.language, usage, record });
       console.log(`[${sid}] scribe ${ms} ms +${added.length} facts${phone ? ' phone' : ''}`);
