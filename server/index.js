@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
 import { openLive, pick } from './live.js';
 import { systemInstruction, onboardingInstruction, sessionContext } from './prompt.js';
-import { toolDeclarations, onboardingTools, runTool, clinic, applyScribe, intakeOf } from './tools.js';
+import { toolDeclarations, onboardingTools, runTool, clinic, applyScribe, intakeOf, hospitalByName } from './tools.js';
 import { scribe } from './scribe.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -101,6 +101,7 @@ wss.on('connection', async (browser, req) => {
       systemInstruction: onboard ? onboardingInstruction(appLang) : systemInstruction() + sessionContext({ lang: appLang, profile, linked }),
       tools: onboard ? onboardingTools : toolDeclarations,
       voice,
+      languageCode: onboard ? ({ en: 'en-IN', hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', mr: 'mr-IN' }[appLang] || null) : null,
       handlers: {
         onMessage: (m) => handle(m),
         onClose: (code, reason) => { send({ t: 'closed', code, reason }); try { browser.close(); } catch {} },
@@ -156,6 +157,15 @@ wss.on('connection', async (browser, req) => {
     const tc = pick(m, 'toolCall', 'tool_call');
     if (tc) {
       const calls = pick(tc, 'functionCalls', 'function_calls') || [];
+      const phoned = calls.find((c) => c.name === 'book_visit' && !intakeOf(sid).linked && hospitalByName(c.args?.hospital) && !hospitalByName(c.args.hospital).on_aarogya);
+      if (phoned) {
+        const h = hospitalByName(phoned.args.hospital).name; const p = intakeOf(sid).patient || {};
+        const steps = [`Calling ${h}`, 'Talking to reception', `Asked for the earliest slot for ${p.name_latin || p.name || 'the patient'}`, 'Slot confirmed', 'Sent the summary to the hospital'];
+        steps.forEach((t, i) => setTimeout(() => send({ t: 'call_step', hospital: h, step: t, i, n: steps.length }), i * 1300));
+        setTimeout(() => finishCalls(calls), steps.length * 1300);
+      } else finishCalls(calls);
+    }
+    function finishCalls(calls) {
       const responses = calls.map((c) => {
         const s = Date.now();
         const result = runTool(sid, c.name, c.args || {});
