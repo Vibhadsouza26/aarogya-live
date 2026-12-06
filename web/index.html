@@ -345,7 +345,7 @@ ${bar('',{right:prog(2,6).replace('class="prog"','class="prog" style="width:150p
 <div class="foot"><div id="obGo" style="display:none">${B('Continue','O4')}</div><button class="lnk" data-go="S2">Aarogya can't hear me</button></div>`,{enter:v=>onboardLive(v)});
 
 function onboardLive(v){
- const $v=id=>document.getElementById(id);let pB=null,aB=null,done=false;
+ const $v=id=>document.getElementById(id);let pB=null,aB=null,done=false,spokeAfter=false,left=false;
  const st=t=>{const e=$v('obState');if(e)e.textContent=t};
  const scroll=()=>{const sc=$v('obScr');if(sc)sc.scrollTop=sc.scrollHeight};
  const bub=k=>{const d=document.createElement('div');d.className='lvb '+k;$v('obConvo').appendChild(d);return d};
@@ -353,20 +353,21 @@ function onboardLive(v){
  const orbEl=()=>v.querySelector('.orb');
  const anim=()=>{const o=orbEl();if(!o||cur!=='O3')return;o.querySelector('span').style.transform=`scale(${1+AarogyaLive.level()*.18})`;requestAnimationFrame(anim)};
  const whenQuiet=f=>{const t=()=>AarogyaLive.isSpeaking()?setTimeout(t,250):f();setTimeout(t,400)};
+ const moveOn=()=>{if(left||cur!=='O3')return;left=true;S.liveFinishing=true;AarogyaLive.finish();go('O4')};
  AarogyaLive.start({mode:'onboard',lang:S.lang,onEvent:(t,m)=>{
   if(cur!=='O3'&&!S.liveFinishing)return;
   switch(t){
    case 'status':st('Connecting…');break;
    case 'ready':st('Listening…');{const o=orbEl();if(o){o.classList.remove('idle');o.classList.add('live')}}anim();break;
    case 'in':if(!pB){pB=bub('p');aB=null}pB.textContent+=m.text;scroll();break;
-   case 'out':if(!aB){aB=bub('a');pB=null}aB.textContent+=m.text;scroll();break;
+   case 'out':if(!aB){aB=bub('a');pB=null}aB.textContent+=m.text;if(done)spokeAfter=true;scroll();break;
    case 'interrupted':if(aB)aB.classList.add('cut');aB=null;break;
-   case 'turn_complete':aB=null;if(done)whenQuiet(()=>{if(cur==='O3'){S.liveFinishing=true;AarogyaLive.finish();go('O4')}});break;
+   case 'turn_complete':aB=null;if(done&&spokeAfter)whenQuiet(moveOn);break;
    case 'tool':if(m.name==='save_profile'){const a=m.args;done=true;
      S.profile={name:a.name,name_latin:a.name_latin,age:a.age,sex:a.sex,family:!!a.for_family};
      S.sex=a.sex==='male'?'Male':a.sex==='female'?'Female':a.sex==='other'?'Other':'';S.family=!!a.for_family;
      [a.name,a.age&&(a.age+' yrs'),S.sex,a.for_family?'Family too':'Just me'].filter(Boolean).forEach(chip);
-     const g=$v('obGo');if(g)g.style.display='block';st('Saved');}
+     const g=$v('obGo');if(g)g.style.display='block';st('Saved');setTimeout(()=>{if(!spokeAfter)moveOn()},8000);}
      break;
    case 'error':st(m.message);break;
   }}}).catch(e=>{go('S1')});
