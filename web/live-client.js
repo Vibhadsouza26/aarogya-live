@@ -65,5 +65,6 @@
     L.ws = null; L.stream = null; L.micCtx = null; L.outCtx = null;
   }
   function level() { if (!L.analyser || !L.outCtx || L.outCtx.state === 'closed') return 0; const d = new Uint8Array(L.analyser.fftSize); L.analyser.getByteTimeDomainData(d); let s = 0; for (const x of d) s += (x - 128) ** 2; return Math.min(1, Math.sqrt(s / d.length) / 30); }
-  window.AarogyaLive = { start, stop, finish, setNoise, level, isSpeaking: () => performance.now() < L.playingUntil, get noiseOn() { return L.noiseOn; } };
+  const setLevel = (v) => { L.noiseLevel = v; setNoise(L.noiseOn); };
+  window.AarogyaLive = { start, stop, finish, setNoise, setLevel, level, isSpeaking: () => performance.now() < L.playingUntil, get noiseOn() { return L.noiseOn; } };
 })();
