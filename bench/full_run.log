@@ -1,0 +1,67 @@
+model gemini-3.8-live @ asia-south1; 5 clips x 4 noise levels x 3 runs
+clean	en_knee	1104 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+clean	en_knee	1095 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+clean	en_knee	1094 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+clean	hi_fever	1211 ms	heard: मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+clean	hi_fever	1218 ms	heard: मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+clean	hi_fever	1218 ms	heard: मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+clean	hinglish	1103 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai
+clean	hinglish	1055 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai
+clean	hinglish	1031 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai
+clean	kn_head	1068 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+clean	kn_head	1058 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+clean	kn_head	1060 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+clean	te_cough	1274 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+clean	te_cough	1203 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+clean	te_cough	1204 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+20 dB	en_knee	1096 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+20 dB	en_knee	1496 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+20 dB	en_knee	1056 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+20 dB	hi_fever	1414 ms	heard: मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+20 dB	hi_fever	1294 ms	heard: मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+20 dB	hi_fever	1225 ms	heard: मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+20 dB	hinglish	1083 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai
+20 dB	hinglish	1034 ms	heard: Doctor, majh kal raat se stomach pain hai aur acidity bhi ho rahi hai.
+20 dB	hinglish	1158 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai
+20 dB	kn_head	1301 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+20 dB	kn_head	1290 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+20 dB	kn_head	1220 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+20 dB	te_cough	1356 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+20 dB	te_cough	1439 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+20 dB	te_cough	1288 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+10 dB	en_knee	1054 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+10 dB	en_knee	1061 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+10 dB	en_knee	1189 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+10 dB	hi_fever	1652 ms	heard: मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+10 dB	hi_fever	1298 ms	heard: मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+10 dB	hi_fever	1183 ms	heard: मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+10 dB	hinglish	1074 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai
+10 dB	hinglish	1198 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai
+10 dB	hinglish	1031 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai
+10 dB	kn_head	1185 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+10 dB	kn_head	1187 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+10 dB	kn_head	1221 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+10 dB	te_cough	1279 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+10 dB	te_cough	1440 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+10 dB	te_cough	1239 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రి పూట ఎక్కువగా వస్తోంది.
+5 dB	en_knee	1172 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+5 dB	en_knee	1268 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+5 dB	en_knee	1024 ms	heard: I have had pain in my right knee for 2 weeks. It gets worse on the sta
+5 dB	hi_fever	1259 ms	heard: मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+5 dB	hi_fever	1531 ms	heard: मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+5 dB	hi_fever	1250 ms	heard: मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।
+5 dB	hinglish	1030 ms	heard: Doctor, mujhe kal raat se stomach pain hai aur acidity bhi hai.
+5 dB	hinglish	1028 ms	heard: bater mach kal raat se stomach pain hai aur acidity bhi ho rahi hai
+5 dB	hinglish	955 ms	heard: Doctor, main kal raat se stomach pain aur acidity bhi ho rahi hai.
+5 dB	kn_head	1020 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+5 dB	kn_head	1345 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+5 dB	kn_head	1024 ms	heard: ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.
+5 dB	te_cough	1279 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది. రాత్రిపూట ఎక్కువగా వస్తోంది.
+5 dB	te_cough	1279 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది. రాత్రిపూట ఎక్కువగా వస్తోంది.
+5 dB	te_cough	1719 ms	heard: నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.
+
+noise	n	p50 ms	p90 ms	no reply
+clean	15	1103	1218	0
+20 dB SNR	15	1288	1439	0
+10 dB SNR	15	1189	1440	0
+5 dB SNR	15	1250	1531	0

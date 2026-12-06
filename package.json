@@ -1,0 +1,17 @@
+{
+  "name": "aarogya-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aarogya: voice-first patient intake on Gemini Live native audio (Vertex AI)",
+  "scripts": {
+    "start": "node server/index.js",
+    "bench": "node bench/latency.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.1",
+    "ws": "^8.18.0"
+  }
+}

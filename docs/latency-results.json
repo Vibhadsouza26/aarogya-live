@@ -1,0 +1,546 @@
+{
+  "model": "gemini-3.8-live",
+  "location": "asia-south1",
+  "results": [
+    {
+      "clip": "en_knee",
+      "snr": null,
+      "setupMs": 851,
+      "latencyMs": 1104,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Hello. Here, everything you share",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": null,
+      "setupMs": 741,
+      "latencyMs": 1095,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Hello. Please be assured that everything",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": null,
+      "setupMs": 701,
+      "latencyMs": 1094,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Namaste. Please be assured",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": null,
+      "setupMs": 712,
+      "latencyMs": 1211,
+      "heard": "मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": null,
+      "setupMs": 786,
+      "latencyMs": 1218,
+      "heard": "मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": null,
+      "setupMs": 743,
+      "latencyMs": 1218,
+      "heard": "मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": null,
+      "setupMs": 729,
+      "latencyMs": 1103,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "नमस्ते। यहाँ की हर बात",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": null,
+      "setupMs": 628,
+      "latencyMs": 1055,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "Namaste. Yahan ki har",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": null,
+      "setupMs": 688,
+      "latencyMs": 1031,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "Namaste. Yahan ki har baat",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": null,
+      "setupMs": 669,
+      "latencyMs": 1068,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿಯ ಮಾಹಿತಿ",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": null,
+      "setupMs": 683,
+      "latencyMs": 1058,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿಯ ಮಾತುಗಳು ನಿಮ್ಮ ವೈದ್ಯರಿಗೆ",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": null,
+      "setupMs": 613,
+      "latencyMs": 1060,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿನ ಮಾತುಗಳು",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": null,
+      "setupMs": 681,
+      "latencyMs": 1274,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్కారం అండి. ఇక్కడ మీరు",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": null,
+      "setupMs": 700,
+      "latencyMs": 1203,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్తే, ఇక్కడ మీ విషయాలు",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": null,
+      "setupMs": 673,
+      "latencyMs": 1204,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్తే. ఇక్కడ ప్రతి విషయం",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 20,
+      "setupMs": 719,
+      "latencyMs": 1096,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Hello. What you share here is",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 20,
+      "setupMs": 728,
+      "latencyMs": 1496,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Everything you share here is private",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 20,
+      "setupMs": 611,
+      "latencyMs": 1056,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "That sounds very uncomfortable.",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 20,
+      "setupMs": 642,
+      "latencyMs": 1414,
+      "heard": "मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 20,
+      "setupMs": 619,
+      "latencyMs": 1294,
+      "heard": "मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 20,
+      "setupMs": 526,
+      "latencyMs": 1225,
+      "heard": "मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात निजी है",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 20,
+      "setupMs": 702,
+      "latencyMs": 1083,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "नमस्ते। यहाँ की हर बात",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 20,
+      "setupMs": 593,
+      "latencyMs": 1034,
+      "heard": "Doctor, majh kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "नमस्ते। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 20,
+      "setupMs": 684,
+      "latencyMs": 1158,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "नमस्ते। यहाँ की हर",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 20,
+      "setupMs": 650,
+      "latencyMs": 1301,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿನ ಮಾತುಗಳು",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 20,
+      "setupMs": 578,
+      "latencyMs": 1290,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿಯ ಪ್ರತಿಯೊಂದು",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 20,
+      "setupMs": 649,
+      "latencyMs": 1220,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿಯ ಮಾತುಗಳು",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 20,
+      "setupMs": 650,
+      "latencyMs": 1356,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్తే. ఇక్కడ చెప్పే ప్రతి విషయం",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 20,
+      "setupMs": 639,
+      "latencyMs": 1439,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్కారం. ఇక్కడ చెప్పే ప్రతి",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 20,
+      "setupMs": 672,
+      "latencyMs": 1288,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్కారం. ఇక్కడ చెప్పే ప్రతి",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 10,
+      "setupMs": 649,
+      "latencyMs": 1054,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Namaste, the information you share",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 10,
+      "setupMs": 666,
+      "latencyMs": 1061,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Hello. What you share here is private",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 10,
+      "setupMs": 557,
+      "latencyMs": 1189,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Namaste. Here, everything",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 10,
+      "setupMs": 618,
+      "latencyMs": 1652,
+      "heard": "मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्कार। यहाँ की हर",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 10,
+      "setupMs": 981,
+      "latencyMs": 1298,
+      "heard": "मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 10,
+      "setupMs": 642,
+      "latencyMs": 1183,
+      "heard": "मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते, यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 10,
+      "setupMs": 641,
+      "latencyMs": 1074,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "Namaste. Yahan ki har",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 10,
+      "setupMs": 677,
+      "latencyMs": 1198,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "नमस्ते। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 10,
+      "setupMs": 551,
+      "latencyMs": 1031,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi ho rahi hai.",
+      "said": "यहाँ की हर बात निजी है और",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 10,
+      "setupMs": 658,
+      "latencyMs": 1185,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿನ ಮಾಹಿತಿ ಗೌಪ್ಯವಾಗಿರುತ್ತದೆ",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 10,
+      "setupMs": 664,
+      "latencyMs": 1187,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿನ ಮಾತುಕತೆ",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 10,
+      "setupMs": 691,
+      "latencyMs": 1221,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿಯ ಮಾತುಗಳು",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 10,
+      "setupMs": 665,
+      "latencyMs": 1279,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "นమస్కారం, ఇక్కడ చెప్పే ప్రతి",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 10,
+      "setupMs": 654,
+      "latencyMs": 1440,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్కారం. ఇక్కడ మీరు చెప్పే ప్రతి",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 10,
+      "setupMs": 671,
+      "latencyMs": 1239,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రి పూట ఎక్కువగా వస్తోంది.",
+      "said": "नमस्कार. यहाँ की हर बात",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 5,
+      "setupMs": 591,
+      "latencyMs": 1172,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Welcome. Here, everything you share",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 5,
+      "setupMs": 699,
+      "latencyMs": 1268,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "Hello. Please be assured that everything",
+      "tools": []
+    },
+    {
+      "clip": "en_knee",
+      "snr": 5,
+      "setupMs": 668,
+      "latencyMs": 1024,
+      "heard": "I have had pain in my right knee for 2 weeks. It gets worse on the stairs.",
+      "said": "I'm sorry to hear about your knee pain.",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 5,
+      "setupMs": 665,
+      "latencyMs": 1259,
+      "heard": "मुझे 3 दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 5,
+      "setupMs": 639,
+      "latencyMs": 1531,
+      "heard": "मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्ते। यहाँ की हर बात",
+      "tools": []
+    },
+    {
+      "clip": "hi_fever",
+      "snr": 5,
+      "setupMs": 657,
+      "latencyMs": 1250,
+      "heard": "मुझे तीन दिन से बुखार है और सिर में बहुत दर्द हो रहा है।",
+      "said": "नमस्कार। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 5,
+      "setupMs": 632,
+      "latencyMs": 1030,
+      "heard": "Doctor, mujhe kal raat se stomach pain hai aur acidity bhi hai.",
+      "said": "नमस्ते। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 5,
+      "setupMs": 645,
+      "latencyMs": 1028,
+      "heard": "bater mach kal raat se stomach pain hai aur acidity bhi ho rahi hai",
+      "said": "Namaste. Yahan ki har baat",
+      "tools": []
+    },
+    {
+      "clip": "hinglish",
+      "snr": 5,
+      "setupMs": 597,
+      "latencyMs": 955,
+      "heard": "Doctor, main kal raat se stomach pain aur acidity bhi ho rahi hai.",
+      "said": "नमस्ते। यहाँ की हर बात निजी",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 5,
+      "setupMs": 646,
+      "latencyMs": 1020,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ, ಇಲ್ಲಿನ ಪ್ರತಿಯೊಂದು",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 5,
+      "setupMs": 645,
+      "latencyMs": 1345,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿನ ಮಾತುಗಳು",
+      "tools": []
+    },
+    {
+      "clip": "kn_head",
+      "snr": 5,
+      "setupMs": 661,
+      "latencyMs": 1024,
+      "heard": "ನನಗೆ ಎರಡು ದಿನದಿಂದ ತಲೆನೋವು ಇದೆ.",
+      "said": "ನಮಸ್ಕಾರ. ಇಲ್ಲಿನ ಮಾತುಕತೆ",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 5,
+      "setupMs": 657,
+      "latencyMs": 1279,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది. రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్కారం, ఇక్కడ మీరు చెప్పే ప్రతి",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 5,
+      "setupMs": 649,
+      "latencyMs": 1279,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది. రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్కారం. ఇక్కడ ప్రతి",
+      "tools": []
+    },
+    {
+      "clip": "te_cough",
+      "snr": 5,
+      "setupMs": 657,
+      "latencyMs": 1719,
+      "heard": "నాకు వారం రోజులుగా దగ్గు ఉంది, రాత్రిపూట ఎక్కువగా వస్తోంది.",
+      "said": "నమస్కారం. ఇక్కడ చెప్పే ప్రతి విషయం",
+      "tools": []
+    }
+  ]
+}

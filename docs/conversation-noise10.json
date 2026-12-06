@@ -1,0 +1,115 @@
+{
+  "model": "gemini-3.8-live",
+  "location": "asia-south1",
+  "noise": "10 dB SNR",
+  "seconds": 137,
+  "turns": 6,
+  "latency_ms": {
+    "p50": 1341,
+    "p90": 2098,
+    "all": [
+      1105,
+      1341,
+      1377,
+      1033,
+      2098,
+      1186
+    ]
+  },
+  "tools": [
+    "lookup_patient"
+  ],
+  "booked": false,
+  "tokens": {
+    "aIn": 4851,
+    "tIn": 12349,
+    "aOut": 939,
+    "tOut": 248,
+    "think": 733,
+    "sIn": 6717,
+    "sOut": 789,
+    "turns": 6
+  },
+  "usd": {
+    "live": 0.0395,
+    "scribe": 0.00859,
+    "total": 0.04809
+  },
+  "inr_total": 4.09,
+  "prices_per_m": {
+    "audioIn": 3,
+    "audioOut": 12,
+    "textIn": 0.75,
+    "textOut": 4.5
+  },
+  "record": {
+    "facts": [
+      {
+        "kind": "problem",
+        "text_en": "Fever",
+        "text_patient": "बुखार"
+      },
+      {
+        "kind": "since",
+        "text_en": "Since two days",
+        "text_patient": "दो दिन से"
+      },
+      {
+        "kind": "severity",
+        "text_en": "101 last night",
+        "text_patient": "कल रात 101"
+      },
+      {
+        "kind": "other_symptoms",
+        "text_en": "Body ache or pain",
+        "text_patient": "में दर्द है"
+      },
+      {
+        "kind": "other_symptoms",
+        "text_en": "Mild cough",
+        "text_patient": "थोड़ी खाँसी भी"
+      },
+      {
+        "kind": "other_symptoms",
+        "text_en": "No breathing difficulty",
+        "text_patient": "सांस लेने में कोई तकलीफ नहीं"
+      },
+      {
+        "kind": "other_symptoms",
+        "text_en": "No chest pain",
+        "text_patient": "सीने में दर्द नहीं"
+      },
+      {
+        "kind": "tried",
+        "text_en": "No medicine taken",
+        "text_patient": "दवा नहीं ली"
+      }
+    ],
+    "patient": {
+      "name": "रवि कुमार",
+      "phone": "9876543210"
+    },
+    "language": "hi-IN"
+  },
+  "transcript": [
+    "P: नमस्ते, मुझे दो दिन से बुखार है। कल रात 101 था।",
+    "A: नमस्ते। यहाँ की हर बात निजी है और सिर्फ़ आपके डॉक्टर तक जाएगी। बुखार के साथ और क्या दिक्कत महसूस हो रही है, जैसे बदन दर्द या खाँसी?",
+    "P: में दर्द है और थोड़ी खाँसी भी।",
+    "A: क्या इसके लिए कोई दवा ली है?",
+    "P: नहीं, सांस लेने में कोई तकलीफ नहीं, सीने में दर्द नहीं।",
+    "A: समझा। क्या आपको कोई और पुरानी बीमारी है, या किसी दवा से एलर्जी है?",
+    "P: ",
+    "A: ",
+    "P: मेरा नाम रवि कुमार है।",
+    "A: अपना मोबाइल नंबर बताइए।",
+    "  [tool] lookup_patient {\"phone\":\"9876543210\"}",
+    "P: 9 8 7 6 5 4 3 2 1 0",
+    "A: रवि कुमार, मोबाइल नंबर नौ आठ सात छह, पाँच चार, तीन दो एक शून्य। आपको दो दिन से बुखार, बदन दर्द और थोड़ी खाँसी है। क्या यह सही है? और, क्या आपको अस्पताल आकर दिखाना है या वीडियो पर?",
+    "P: ",
+    "A: ",
+    "P: ",
+    "A: ",
+    "P: दवाई की पर्ची कहाँ मिलेगी? मुझे तीन नंबर काउंटर पर जाना है। धन्यवाद।",
+    "A: आपकी पर्ची डॉक्टर के देखने के बाद मिलेगी। अभी बुकिंग के लिए बताइए, आपको अस्पताल आकर दिखाना है या वीडियो पर?"
+  ]
+}
