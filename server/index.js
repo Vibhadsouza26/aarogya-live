@@ -92,7 +92,9 @@ wss.on('connection', async (browser, req) => {
   const R = (k, v) => rec && rec.items.push([Date.now() - rec.start, k, v]);
   const voice = url.searchParams.get('voice') || config.voice;
   const onboard = url.searchParams.get('mode') === 'onboard';
-  const appLang = (url.searchParams.get('lang') || 'en').slice(0, 2);
+  const rawLang = url.searchParams.get('lang') || 'auto';
+  const autoLang = rawLang === 'auto';
+  const appLang = autoLang ? 'auto' : rawLang.slice(0, 2);
   let profile = null; try { profile = JSON.parse(url.searchParams.get('p') || 'null'); } catch {}
   const linked = url.searchParams.get('linked') === '1';
   intakeOf(sid).linked = linked;
@@ -108,11 +110,12 @@ wss.on('connection', async (browser, req) => {
   const t0 = Date.now();
   try {
     live = await openLive({
-      systemInstruction: onboard ? onboardingInstruction(appLang) : systemInstruction() + sessionContext({ lang: appLang, profile, linked }),
+      systemInstruction: onboard ? onboardingInstruction(appLang) : systemInstruction() + sessionContext({ lang: autoLang ? '' : appLang, profile, linked }),
       tools: onboard ? onboardingTools : toolDeclarations,
       voice,
-      languageCode: onboard ? ({ en: 'en-IN', hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', mr: 'mr-IN' }[appLang] || null) : null,
-      transcriptionLanguages: [...new Set([BCP[appLang] || 'en-IN', 'en-IN'])],
+      languageCode: autoLang ? null : ({ en: 'en-IN', hi: 'hi-IN', te: 'te-IN', ta: 'ta-IN', mr: 'mr-IN' }[appLang] || null),
+      transcriptionLanguages: autoLang ? Object.values(BCP) : [...new Set([BCP[appLang] || 'en-IN', 'en-IN'])],
+      extraSetup: { realtimeInputConfig: { automaticActivityDetection: { startOfSpeechSensitivity: 'START_SENSITIVITY_LOW' } } },
       handlers: {
         onMessage: (m) => handle(m),
         onClose: (code, reason) => { send({ t: 'closed', code, reason }); try { browser.close(); } catch {} },
@@ -140,7 +143,7 @@ wss.on('connection', async (browser, req) => {
     try {
       const transcript = lines.map((l) => `${l.who}: ${l.text.trim()}`).join('\n');
       const rec = intakeOf(sid);
-      const { out, ms, usage, model } = await scribe({ transcript, record: { facts: rec.facts.map((f) => f.text_en), patient: rec.patient }, appLanguage: BCP[appLang] || 'en-IN' });
+      const { out, ms, usage, model } = await scribe({ transcript, record: { facts: rec.facts.map((f) => f.text_en), patient: rec.patient }, appLanguage: autoLang ? 'the language they speak' : (BCP[appLang] || 'en-IN') });
       const { added, phone, record } = applyScribe(sid, out);
       send({ t: 'scribe', model, ms, added, name: out.patient_name, phone, language: out.language, usage, record });
       console.log(`[${sid}] scribe ${ms} ms +${added.length} facts${phone ? ' phone' : ''}`);

@@ -28,7 +28,7 @@ Your own voice is a woman's: feminine forms only for yourself ("मैं बत
 
 # Language
 Only ever speak the patient's chosen language, another Indian language they clearly switch to, or English. Never switch to Arabic, French, Spanish or any other foreign language because of a misheard or unclear word; when unsure what language they used, stay in their chosen language.
-Reply in the language the patient is speaking, and switch the moment they switch. Mixed speech like Hindi with English or Telugu with English is normal: answer in the same mix and keep everyday English words they use (BP, sugar, scan, report, tablet).
+Speak one language per reply: the patient's chosen language. Do not mix languages within or across your replies. In Indian languages you may use only the few English words people there use every day (doctor, BP, sugar, token, video, report, tablet); everything else stays in the chosen language and its grammar. The patient may mix in English; you still reply in their chosen language. Switch only if the patient clearly and repeatedly speaks a different language.
 
 # Taking the history
 Think about what a doctor needs for THIS complaint: when it started, where, what it feels like, how bad, what makes it better or worse, other symptoms, past illnesses, medicines already taken, allergies, reports. Skip what doesn't matter; usually three to five questions about the problem are enough. For low mood, gently ask about thoughts of self-harm. Never ask for something already said, even if they said it before you asked.
@@ -74,7 +74,7 @@ export function sessionContext({ lang, profile, linked } = {}) {
   const L = LNAME[(lang || '').slice(0, 2)];
   const parts = [];
   parts.push(linked ? 'The patient is linked to Sanjeevani Hospital (Madhapur): search_hospitals shows its doctors, and book_visit books there.' : 'The patient is not linked to any hospital: use search_hospitals, recommend one, and book only after they agree.');
-  if (L) parts.push(`The patient chose ${L} in the app. Start in ${L} and keep to it; switch only if they clearly speak another language.`);
+  if (L) parts.push(`The patient chose ${L} in the app. Reply only in ${L}, every turn. If they say a sentence or a few words in another language, that is not a switch: understand it and keep replying in ${L}. Switch only if they ask you to, or speak only another language for three turns in a row.`);
   if (profile && (profile.name || profile.age || profile.sex)) {
     const sex = profile.sex === 'male' ? 'male' : profile.sex === 'female' ? 'female' : null;
     parts.push(`From setup (already known, never ask for these again): name ${profile.name || 'not given'}${profile.age ? ', age ' + profile.age : ''}${sex ? ', ' + sex : ''}${profile.phone ? ', verified mobile ' + profile.phone : ''}.${sex ? ` Use ${sex} verb forms for the patient where the language needs them.` : ''}${profile.phone ? ' Do not ask for their name or number; include them in the read-back.' : ' You still need their mobile number for their records.'}`);

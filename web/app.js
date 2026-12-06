@@ -82,7 +82,7 @@ async function start() {
   applyNoise();
 
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  const ws = new WebSocket(`${proto}://${location.host}/live?code=${encodeURIComponent(S.code || '')}`); ws.binaryType = 'arraybuffer'; S.ws = ws;
+  const ws = new WebSocket(`${proto}://${location.host}/live?code=${encodeURIComponent(S.code || '')}&lang=${document.getElementById('langSel')?.value || 'auto'}`); ws.binaryType = 'arraybuffer'; S.ws = ws;
   cap.port.onmessage = (e) => { if (ws.readyState === 1 && S.live) ws.send(e.data); };
   ws.onmessage = (e) => (typeof e.data === 'string' ? onEvent(JSON.parse(e.data)) : playChunk(e.data));
   ws.onclose = () => { if (S.live) setState('Disconnected', 'err'); stopAll(false); };
