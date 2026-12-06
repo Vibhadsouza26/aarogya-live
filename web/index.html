@@ -238,7 +238,15 @@ body.live .nav,body.live .notes,body.live .stagebar,body.live label[for=swTaps]{
 .row>.btn,.row>div>.btn{flex:1 1 0;width:auto;min-width:0;padding:0 10px}
 .row>.btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scr>*{flex-shrink:0}
+#lvNoise span{white-space:normal;font-size:13px;line-height:1.15;text-align:left}
 .lock .btn.s{background:#fff;color:#15302B;box-shadow:inset 0 0 0 1.5px #D3E3DE}
+body.bare{padding:0!important;background:#F3FAF5}
+body.bare .top,body.bare .nav,body.bare .notes,body.bare .stagebar{display:none!important}
+body.bare .app{display:block!important;padding:0!important;max-width:none!important}
+body.bare .stage{display:block}
+body.bare .pw{transform:none!important;width:100vw!important;height:100vh!important;margin:0!important}
+body.bare .phone{width:100%!important;height:100%!important;border-radius:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+body.bare .screen{border-radius:0!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -264,7 +272,7 @@ body.live .nav,body.live .notes,body.live .stagebar,body.live label[for=swTaps]{
 <script src="i18n.js"></script>
 <script src="live-client.js"></script>
 <script>
-document.body.classList.add('live');
+document.body.classList.add('live');if(/[?&]bare/.test(location.search))document.body.classList.add('bare');
 const I={"mic": "mic", "video": "videocam", "hosp": "local_hospital", "pill": "medication", "file": "description", "user": "person", "users": "group", "home": "home", "bell": "notifications", "phone": "call", "callend": "call_end", "check": "check", "back": "arrow_back", "chev": "chevron_right", "down": "expand_more", "pin": "location_on", "star": "star", "clock": "schedule", "shield": "verified_user", "qr": "qr_code_2", "play": "play_arrow", "pause": "pause", "vol": "volume_up", "globe": "language", "alert": "warning", "cal": "calendar_month", "lab": "science", "truck": "local_shipping", "wifioff": "wifi_off", "x": "close", "heart": "favorite", "pulse": "monitor_heart", "steth": "stethoscope", "therm": "device_thermostat", "plus": "add", "lock": "lock", "edit": "edit", "cam": "photo_camera", "cc": "closed_caption", "nav": "near_me", "share": "share", "dl": "download", "search": "search", "spark": "info", "idcard": "id_card", "sun": "light_mode", "moon": "dark_mode", "access": "accessibility_new", "door": "door_front", "list": "checklist", "refresh": "refresh"};
 const FILLED={star:1,play:1,pause:1,heart:1};
 const ic=(n,sz=20,w=1.9,c='currentColor')=>`<span class="ms" data-nt aria-hidden="true" style="font-size:${sz+2}px;color:${c};font-variation-settings:'FILL' ${FILLED[n]?1:0},'wght' ${w>=2.3?600:w===0?400:500},'GRAD' 0,'opsz' 24">${I[n]||''}</span>`;
@@ -499,7 +507,7 @@ ${tabs('home')}`,{act:{ntf:v=>{v.insertAdjacentHTML('beforeend',`<div class="ov 
 
 /* ===== A · Tell ===== */
 add('A1','A',"Talk to Aarogya (live)","This screen is live: the patient talks to Gemini Live native audio (gemini-3.8-live, Vertex AI Mumbai). Speak any language or mix; interrupt it any time. A Gemini Flash scribe fills the chips in the background. When Aarogya books, the confirmation screen shows the real doctor, time and token; red-flag symptoms open the 108 screen. The chip at the top shows the response latency of each turn.",()=>`
-<div class="bar"><button class="ib" data-act="end" aria-label="Close">${ic('x',22,2.2)}</button><div class="g"></div><span class="tag t" id="lvLang" data-nt>${ic('globe',12,2)} Auto</span><span class="tag g" id="lvLat" data-nt style="margin-left:6px">${ic('clock',12,2)} –</span></div>
+<div class="bar"><button class="ib" data-act="end" aria-label="Close">${ic('x',22,2.2)}</button><div class="g"></div><span class="tag t" id="lvLang" data-nt>${ic('globe',12,2)} ${S.lang==='en'?'English':LG()[1]}</span><span class="tag g" id="lvLat" data-nt style="margin-left:6px">${ic('clock',12,2)} –</span></div>
 <div class="scr" id="lvScr" style="gap:10px;justify-content:flex-start">
  <div class="row" style="justify-content:center"><span class="tag ${S.linked?'t':'g'}" style="font-size:12px;padding:5px 10px">${S.linked?ic('hosp',13,2)+' Booking at Sanjeevani Hospital · linked':ic('pin',13,2)+' Not linked · I\'ll find the best hospital near you'}</span></div>
  <div class="c sm" id="lvState" style="font-weight:700;color:var(--t7)">Starting…</div>
@@ -507,7 +515,7 @@ add('A1','A',"Talk to Aarogya (live)","This screen is live: the patient talks to
  <div id="lvConvo" style="display:flex;flex-direction:column;gap:8px"></div>
  <div class="chips" id="lvChips"></div>
 </div>
-<div class="foot"><div class="row"><button class="btn s" data-act="noise" id="lvNoise" style="flex:1;width:auto">${ic('users',18,2)}<span>Clinic noise: off</span></button><button class="btn d" data-act="end" style="width:auto;flex:none;padding:0 18px">${ic('callend',18,2)}<span>End</span></button></div><div class="c sm" style="margin-top:4px">Speak any language · interrupt any time</div></div>`,{enter:v=>liveStart(v),act:{talk:v=>liveStart(v),noise:(v,el)=>{AarogyaLive.setNoise(!AarogyaLive.noiseOn);el.querySelector('span').textContent='Clinic noise: '+(AarogyaLive.noiseOn?'on':'off')},end:()=>{AarogyaLive.stop();go('G1')}}});
+<div class="foot"><div class="row"><button class="btn s" data-act="noise" id="lvNoise" style="flex:1;width:auto">${ic('users',18,2)}<span>Clinic noise: off</span></button><button class="btn d" data-act="end" style="width:auto;flex:none;padding:0 18px">${ic('callend',18,2)}<span>End</span></button></div><div class="c sm" style="margin-top:4px">Speak any language · interrupt any time</div></div>`,{enter:v=>liveStart(v),act:{talk:v=>liveStart(v),noise:(v,el)=>{AarogyaLive.setNoise(!AarogyaLive.noiseOn);el.querySelector('span:not(.ms)').textContent='Clinic noise: '+(AarogyaLive.noiseOn?'on':'off')},end:()=>{AarogyaLive.stop();go('G1')}}});
 
 const LANGN={'hi-IN':'हिन्दी','te-IN':'తెలుగు','kn-IN':'ಕನ್ನಡ','ta-IN':'தமிழ்','en-IN':'English','en-US':'English','mr-IN':'मराठी','bn-IN':'বাংলা'};
 function liveStart(v){
@@ -758,7 +766,7 @@ ${bar('With Dr. Anitha',{sub:'Room 204',back:false})}
  <p class="p c">You can put the phone down. You'll get a written summary after.</p>
  <div class="row" style="justify-content:center"><span class="tag t" style="font-size:13px;padding:6px 12px"><span id="d5s">● Notes on</span> · <span id="d5t">00:00</span></span></div>
 </div>
-<div class="foot">${A('Pause notes','pause','s','pause')}${B('Visit over','D6','p','check')}</div>`,{enter:v=>{let s=0;S.lnotes=true;const el=v.querySelector('#d5t');const t=()=>{if(S.lnotes)s++;el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');later(t,1000)};later(t,1000)},act:{pause:(v,el)=>{S.lnotes=!S.lnotes;v.querySelector('#d5s').textContent=S.lnotes?'● Notes on':'Notes paused';el.querySelector('span').textContent=S.lnotes?'Pause notes':'Resume notes';v.querySelector('.orb').classList.toggle('live',S.lnotes);v.querySelector('.orb').classList.toggle('idle',!S.lnotes)}}});
+<div class="foot">${A('Pause notes','pause','s','pause')}${B('Visit over','D6','p','check')}</div>`,{enter:v=>{let s=0;S.lnotes=true;const el=v.querySelector('#d5t');const t=()=>{if(S.lnotes)s++;el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');later(t,1000)};later(t,1000)},act:{pause:(v,el)=>{S.lnotes=!S.lnotes;v.querySelector('#d5s').textContent=S.lnotes?'● Notes on':'Notes paused';el.querySelector('span:not(.ms)').textContent=S.lnotes?'Pause notes':'Resume notes';v.querySelector('.orb').classList.toggle('live',S.lnotes);v.querySelector('.orb').classList.toggle('idle',!S.lnotes)}}});
 
 add('D6','D',"Next steps here","After the consult, the doctor's orders become a checklist of places in the building: lab, pharmacy counter, follow-up. Each has a floor and a token, so the person isn't left asking around.",()=>`
 ${bar('Before you leave Sanjeevani',{back:false})}
