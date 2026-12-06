@@ -81,6 +81,13 @@ wss.on('connection', async (browser, req) => {
   const onboard = url.searchParams.get('mode') === 'onboard';
   const appLang = (url.searchParams.get('lang') || 'en').slice(0, 2);
   let profile = null; try { profile = JSON.parse(url.searchParams.get('p') || 'null'); } catch {}
+  // A known patient: seed the record from setup and look up their history before the conversation starts.
+  if (!onboard && profile?.phone) {
+    const intake = intakeOf(sid);
+    intake.patient = { name: profile.name, name_latin: profile.name_latin, age: profile.age, sex: profile.sex, phone: String(profile.phone).replace(/\D/g, '').slice(-10) };
+    const h = runTool(sid, 'lookup_patient', { phone: intake.patient.phone });
+    if (h.visits) profile.history = h;
+  }
   const send = (o) => { R('e', o); return browser.readyState === 1 && browser.send(JSON.stringify(o)); };
   let live;
   const t0 = Date.now();
