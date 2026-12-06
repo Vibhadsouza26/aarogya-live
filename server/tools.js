@@ -33,6 +33,20 @@ export const toolDeclarations = [
   },
 ];
 
+export const onboardingTools = [{
+  name: 'save_profile',
+  description: "Save the new user's profile once you have their name, age, sex and whether the app is for family too.",
+  behavior: 'BLOCKING',
+  parameters: { type: 'OBJECT', properties: {
+    name: { type: 'STRING', description: 'Name as they said it, in the script of the language being spoken.' },
+    name_latin: { type: 'STRING', description: 'The same name in English letters.' },
+    age: { type: 'STRING' },
+    sex: { type: 'STRING', enum: ['male', 'female', 'other', 'unsaid'] },
+    for_family: { type: 'BOOLEAN' },
+    language: { type: 'STRING', description: 'BCP-47 code of the language they spoke.' },
+  }, required: ['name', 'age', 'sex', 'for_family'] },
+}];
+
 // ---- mock clinic backend ----
 const DOCTORS = {
   'General Medicine': { name: 'Dr. Anitha Reddy', room: 'Room 204, 2nd floor', prefix: 'GM' },
@@ -96,6 +110,10 @@ export function runTool(sessionId, name, args = {}) {
       const brief = { token, department: dept, doctor: doc.name, mode: args.mode, time, complaint: args.complaint_en, facts: args.key_facts_en || [], record: intake.facts.map((f) => f.text_en), quote: args.patient_quote || '', patient: { ...intake.patient }, language: intake.language, at: new Date().toISOString() };
       clinic.queue.push(brief);
       return { status: 'ok', retryable: false, message: 'booked', doctor: doc.name, department: dept, time, token, where: args.mode === 'video' ? 'a video call link is sent to their phone' : doc.room, people_ahead: ahead };
+    }
+    case 'save_profile': {
+      intake.patient = { ...intake.patient, name: args.name, name_latin: args.name_latin, age: args.age, sex: args.sex, for_family: args.for_family };
+      return { status: 'ok', retryable: false, message: 'Profile saved. Next the user picks a voice.' };
     }
     case 'raise_emergency': {
       const a = { reported: args.reported_en, at: new Date().toISOString(), patient: { ...intake.patient } };

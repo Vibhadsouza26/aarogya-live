@@ -10,8 +10,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
 import { openLive, pick } from './live.js';
-import { systemInstruction } from './prompt.js';
-import { toolDeclarations, runTool, clinic, applyScribe, intakeOf } from './tools.js';
+import { systemInstruction, onboardingInstruction } from './prompt.js';
+import { toolDeclarations, onboardingTools, runTool, clinic, applyScribe, intakeOf } from './tools.js';
 import { scribe } from './scribe.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -51,13 +51,15 @@ wss.on('connection', async (browser, req) => {
   const rec = process.env.RECORD_DIR ? { start: Date.now(), items: [] } : null;
   const R = (k, v) => rec && rec.items.push([Date.now() - rec.start, k, v]);
   const voice = url.searchParams.get('voice') || config.voice;
+  const onboard = url.searchParams.get('mode') === 'onboard';
+  const appLang = (url.searchParams.get('lang') || 'en').slice(0, 2);
   const send = (o) => { R('e', o); return browser.readyState === 1 && browser.send(JSON.stringify(o)); };
   let live;
   const t0 = Date.now();
   try {
     live = await openLive({
-      systemInstruction: systemInstruction(),
-      tools: toolDeclarations,
+      systemInstruction: onboard ? onboardingInstruction(appLang) : systemInstruction(),
+      tools: onboard ? onboardingTools : toolDeclarations,
       voice,
       handlers: {
         onMessage: (m) => handle(m),
@@ -70,7 +72,8 @@ wss.on('connection', async (browser, req) => {
     return browser.close();
   }
   console.log(`[${sid}] live session open in ${Date.now() - t0} ms (${config.model} @ ${config.location}, voice ${voice})`);
-  send({ t: 'ready', sid, model: config.model, location: config.location, setupMs: Date.now() - t0 });
+  send({ t: 'ready', sid, model: config.model, location: config.location, setupMs: Date.now() - t0, mode: onboard ? 'onboard' : 'intake' });
+  if (onboard) live.sendText('(The person has just opened setup. Greet them now.)');
   // Cost guard for the public demo: one conversation lasts at most MAX_SESSION_MIN minutes.
   const cap = setTimeout(() => { send({ t: 'error', message: 'Demo session limit reached. Tap to start again.' }); try { browser.close(); } catch {} }, Number(process.env.MAX_SESSION_MIN || 8) * 60000);
 
@@ -80,7 +83,7 @@ wss.on('connection', async (browser, req) => {
   let scribing = false, again = false;
   async function runScribe() {
     if (scribing) { again = true; return; }
-    if (!lines.some((l) => l.who === 'Patient')) return;
+    if (onboard || !lines.some((l) => l.who === 'Patient')) return;
     scribing = true;
     try {
       const transcript = lines.map((l) => `${l.who}: ${l.text.trim()}`).join('\n');
