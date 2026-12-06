@@ -3,6 +3,9 @@
 A patient walks into a busy Indian clinic, taps once and **talks in their own language**. Aarogya, a voice agent built on **Gemini Live native audio (audio-to-audio) on Vertex AI**, takes the history like a kind nurse, one question at a time, reads it back, books the right doctor and gives a token. The doctor gets a brief before the patient walks in. It **never diagnoses** and **never suggests medicines**; red-flag symptoms go straight to an emergency screen with 108.
 
 **Live demo:** https://aarogya-live-772065055264.asia-south1.run.app (Chrome, allow the microphone; headphones help barge-in on laptop speakers)
+- The full patient and doctor app. Tap **"How are you feeling today?"** (or the mic in the tab bar) to talk to Aarogya live; the booking it makes fills the confirmation screen, and an emergency opens the 108 screen. Other screens are the clickable product design.
+- **Under the hood** (`/lab.html`): the same live conversation with per-turn latency, every backend action, the doctor's brief and the running cost.
+- Demo limits protect the credits: 8 minutes per conversation, 6 conversations per visitor per day, 40 per day overall.
 
 ## What the demo shows
 - **Live voice with natural turn-taking and barge-in:** talk over Aarogya and it stops and listens. Interruptions are counted on screen.
@@ -37,7 +40,8 @@ Browser mic (16 kHz PCM) ──WebSocket──▶ Node server (Cloud Run, Mumbai
 | `server/prompt.js` | Voice agent instructions |
 | `server/tools.js` | Function declarations and the mock clinic backend |
 | `server/scribe.js` | Scribe agent (Gemini 3.8 Flash) |
-| `web/` | The app: patient screen plus a behind-the-scenes panel (latency, actions, doctor brief, cost) |
+| `web/index.html` | The full app; its Talk screen runs Gemini Live through `web/live-client.js` |
+| `web/lab.html` | Under the hood: live conversation with latency, actions, doctor brief and cost |
 | `bench/latency.mjs` | Latency under noise: 5 languages × 4 noise levels |
 | `bench/conversation.mjs` | A full spoken intake, start to booking, with cost |
 | `assets/clinic_noise.wav` | Generated clinic soundtrack (licence-free) |
