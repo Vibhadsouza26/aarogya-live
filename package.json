@@ -8,8 +8,11 @@
     "start": "node server/index.js",
     "bench": "node bench/latency.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
+    "compression": "^1.7.5",
     "express": "^4.21.2",
     "google-auth-library": "^9.15.1",
     "ws": "^8.18.0"

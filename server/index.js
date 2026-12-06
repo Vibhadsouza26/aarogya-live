@@ -1,9 +1,11 @@
 // Aarogya Live server: serves the web app and bridges each browser session to a Gemini Live
 // session on Vertex AI. Tool calls from the model run here, against the mock clinic backend.
 import express from 'express';
+import compression from 'compression';
 import http from 'node:http';
 import { WebSocketServer } from 'ws';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
@@ -14,6 +16,7 @@ import { scribe } from './scribe.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
+app.use(compression());
 app.use(express.json());
 app.use(express.static(path.join(here, '..', 'web')));
 const latencies = [];
@@ -26,11 +29,29 @@ app.get('/api/config', (_q, r) => r.json({ model: config.model, location: config
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/live' });
 
+// Cost guards for the public demo: sessions per day (whole site and per visitor), plus a per-session time cap.
+// DEMO_CODE is optional; when set, live sessions need it.
+const DEMO_CODE = process.env.DEMO_CODE || '';
+const MAX_PER_DAY = Number(process.env.MAX_SESSIONS_PER_DAY || 40);
+const MAX_PER_IP = Number(process.env.MAX_SESSIONS_PER_IP || 6);
+const day = { date: '', n: 0, ip: new Map() };
+const codeOk = (c) => { if (!DEMO_CODE) return true; const a = Buffer.from(String(c || '')), b = Buffer.from(DEMO_CODE); return a.length === b.length && timingSafeEqual(a, b); };
+app.get('/api/check', (q, r) => r.json({ ok: codeOk(q.query.code) }));
+
 wss.on('connection', async (browser, req) => {
   const sid = randomUUID().slice(0, 8);
   const url = new URL(req.url, 'http://x');
+  const today = new Date().toISOString().slice(0, 10); if (day.date !== today) { day.date = today; day.n = 0; day.ip.clear(); }
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  if (!codeOk(url.searchParams.get('code'))) { browser.send(JSON.stringify({ t: 'error', message: 'Access code needed for live sessions.' })); return browser.close(); }
+  if ((day.ip.get(ip) || 0) >= MAX_PER_IP) { browser.send(JSON.stringify({ t: 'error', message: 'You have reached today\'s demo limit. Please try again tomorrow.' })); return browser.close(); }
+  if (day.n >= MAX_PER_DAY) { browser.send(JSON.stringify({ t: 'error', message: 'Today\'s demo limit is reached. Please try again tomorrow.' })); return browser.close(); }
+  day.n++; day.ip.set(ip, (day.ip.get(ip) || 0) + 1);
+  // Optional recording of the session (mic in, audio out, events) for the replay.
+  const rec = process.env.RECORD_DIR ? { start: Date.now(), items: [] } : null;
+  const R = (k, v) => rec && rec.items.push([Date.now() - rec.start, k, v]);
   const voice = url.searchParams.get('voice') || config.voice;
-  const send = (o) => browser.readyState === 1 && browser.send(JSON.stringify(o));
+  const send = (o) => { R('e', o); return browser.readyState === 1 && browser.send(JSON.stringify(o)); };
   let live;
   const t0 = Date.now();
   try {
@@ -79,7 +100,7 @@ wss.on('connection', async (browser, req) => {
       const turn = pick(sc, 'modelTurn', 'model_turn');
       for (const p of turn?.parts || []) {
         const inl = pick(p, 'inlineData', 'inline_data');
-        if (inl?.data && browser.readyState === 1) browser.send(Buffer.from(inl.data, 'base64'));
+        if (inl?.data) { R('o', inl.data); if (browser.readyState === 1) browser.send(Buffer.from(inl.data, 'base64')); }
       }
       const it = pick(sc, 'inputTranscription', 'input_transcription');
       if (it?.text) { addText('Patient', it.text); send({ t: 'in', text: it.text, finished: !!it.finished }); }
@@ -114,14 +135,16 @@ wss.on('connection', async (browser, req) => {
   }
 
   browser.on('message', (data, isBinary) => {
-    if (isBinary) return live.sendAudio(data);
+    if (isBinary) { R('m', Buffer.from(data).toString('base64')); return live.sendAudio(data); }
     try {
       const o = JSON.parse(data.toString());
+      if (o.t === 'lat') R('e', { t: 'lat', ms: o.ms, noise: o.noise });
       if (o.t === 'text') live.sendText(o.text);
       if (o.t === 'audio_end') live.sendAudioEnd();
     } catch {}
   });
-  browser.on('close', () => { clearTimeout(cap); live?.close(); console.log(`[${sid}] closed after ${Math.round((Date.now() - t0) / 1000)} s`); });
+  browser.on('close', () => { clearTimeout(cap); live?.close();
+    if (rec) { fs.mkdirSync(process.env.RECORD_DIR, { recursive: true }); fs.writeFileSync(path.join(process.env.RECORD_DIR, `session-${sid}.json`), JSON.stringify(rec)); } console.log(`[${sid}] closed after ${Math.round((Date.now() - t0) / 1000)} s`); });
 });
 
 server.listen(config.port, () => console.log(`Aarogya Live on http://localhost:${config.port}  (model ${config.model} @ ${config.location})`));

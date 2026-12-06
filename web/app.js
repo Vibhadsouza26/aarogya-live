@@ -31,14 +31,16 @@ function playChunk(buf) {
 function stopPlayback() { S.sources.forEach((s) => { try { s.stop(); } catch {} }); S.sources = []; S.nextT = 0; S.playingUntil = 0; }
 
 // ---------- latency ----------
-function addLatency(ms) {
+function addLatency(ms, noise = S.noiseOn) {
   if (ms < 0 || ms > 15000) return;
-  S.lat.push({ ms, noise: S.noiseOn }); S.turns++;
+  S.lat.push({ ms, noise }); S.turns++;
   const v = S.lat.map((x) => x.ms).sort((a, b) => a - b);
   const q = (p) => v[Math.min(v.length - 1, Math.floor(p * v.length))];
   $('#latNow').textContent = ms; $('#latMed').textContent = q(0.5); $('#latP90').textContent = q(0.9); $('#turnCount').textContent = S.turns;
   const max = Math.max(1500, ...v);
   $('#bars').innerHTML = S.lat.slice(-20).map((x) => `<i class="${x.noise ? 'n' : ''}" style="height:${Math.round((x.ms / max) * 100)}%"><span>${x.ms}</span></i>`).join('');
+  if (S.replay) return;
+  if (S.ws?.readyState === 1) S.ws.send(JSON.stringify({ t: 'lat', ms, noise: S.noiseOn ? Number($('#noiseLvl').value) : 0 }));
   fetch('/api/latency', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ms, noise: S.noiseOn ? Number($('#noiseLvl').value) : 0 }) }).catch(() => {});
 }
 function onLevel(rms) {
@@ -80,7 +82,7 @@ async function start() {
   applyNoise();
 
   const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  const ws = new WebSocket(`${proto}://${location.host}/live`); ws.binaryType = 'arraybuffer'; S.ws = ws;
+  const ws = new WebSocket(`${proto}://${location.host}/live?code=${encodeURIComponent(S.code || '')}`); ws.binaryType = 'arraybuffer'; S.ws = ws;
   cap.port.onmessage = (e) => { if (ws.readyState === 1 && S.live) ws.send(e.data); };
   ws.onmessage = (e) => (typeof e.data === 'string' ? onEvent(JSON.parse(e.data)) : playChunk(e.data));
   ws.onclose = () => { if (S.live) setState('Disconnected', 'err'); stopAll(false); };
@@ -179,7 +181,37 @@ function animate() {
   tick();
 }
 
+// ---------- replay of a recorded real session (no API calls) ----------
+async function replay() {
+  if (S.live || S.replay) return;
+  S.replay = true; setState('Loading recording…', 'rp');
+  const rec = await fetch('replay.json').then((r) => r.json());
+  S.outCtx = new AudioContext({ sampleRate: 24000 });
+  S.outAnalyser = S.outCtx.createAnalyser(); S.outAnalyser.fftSize = 512; S.outAnalyser.connect(S.outCtx.destination);
+  const micGain = S.outCtx.createGain(); micGain.gain.value = 0.9; micGain.connect(S.outCtx.destination);
+  let micT = 0; animate();
+  const b64 = (x) => { const s = atob(x); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+  const playMic = (buf) => {
+    const i16 = new Int16Array(buf); const ab = S.outCtx.createBuffer(1, i16.length, 16000); const ch = ab.getChannelData(0);
+    for (let i = 0; i < i16.length; i++) ch[i] = i16[i] / 32768;
+    const src = S.outCtx.createBufferSource(); src.buffer = ab; src.connect(micGain);
+    const at = Math.max(S.outCtx.currentTime + 0.05, micT); src.start(at); micT = at + ab.duration;
+  };
+  const t0 = performance.now();
+  for (const [t, k, v] of rec.items) {
+    const w = t - (performance.now() - t0); if (w > 4) await new Promise((r) => setTimeout(r, w));
+    if (!S.replay) return;
+    if (k === 'm') playMic(b64(v));
+    else if (k === 'o') playChunk(b64(v));
+    else if (k === 'e') {
+      if (v.t === 'lat') addLatency(v.ms, !!v.noise);
+      else if (v.t === 'ready') { onEvent(v); setState('Replay of a real session', 'rp'); $('#meta').textContent = `${v.model} · ${v.location} · recorded live session, replayed (no API calls)`; }
+      else if (v.t !== 'closed' && v.t !== 'error') onEvent(v);
+    }
+  }
+  setState('Replay finished', 'rp'); S.replay = false; $('#orb').classList.remove('live');
+}
 $('#orb').onclick = () => start().catch((e) => setState('Mic error: ' + e.message, 'err'));
-$('#endBtn').onclick = () => stopAll();
+$('#endBtn').onclick = () => { if (S.replay) { S.replay = false; try { S.outCtx.close(); } catch {} setState('Ended'); $('#endBtn').hidden = true; } else stopAll(); };
 $('#noiseBtn').onclick = () => { S.noiseOn = !S.noiseOn; applyNoise(); };
 $('#noiseLvl').onchange = applyNoise;

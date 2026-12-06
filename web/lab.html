@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarogya · Gemini Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Kannada:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mo"></span><b>Aarogya</b><span class="sub">voice intake on Gemini Live</span></div>
+  <div class="meta" id="meta">model · region</div>
+</header>
+<main class="wrap">
+  <section class="phone" id="phone">
+    <div class="screen" id="screen">
+      <div class="st-row"><span class="pill" id="state"><i></i><span>Ready</span></span><span class="pill lang" id="lang" hidden></span></div>
+      <div class="hero" id="hero">
+        <button class="orb" id="orb" aria-label="Start talking"><i></i><i></i><span></span></button>
+        <h1 id="title">Tap and tell me what's wrong</h1>
+        <p class="hint" id="hint">Any language. Mixing languages is fine.</p>
+      </div>
+      <div class="convo" id="convo"></div>
+      <div class="chips" id="chips"></div>
+      <div class="booked" id="booked" hidden></div>
+      <div class="emerg" id="emerg" hidden>
+        <span class="ms big">emergency</span>
+        <h2>This needs help now</h2>
+        <p id="emergWhy"></p>
+        <a class="call108" href="tel:108"><span class="ms">call</span> Call 108</a>
+        <p class="small">The doctor on duty has been alerted.</p>
+      </div>
+      <div class="controls">
+        <button class="ctl" id="noiseBtn" aria-pressed="false"><span class="ms">groups</span><span>Clinic noise</span></button>
+        <select id="noiseLvl" aria-label="Noise level"><option value="0.08">Quiet clinic</option><option value="0.18" selected>Busy OPD</option><option value="0.35">Very loud</option></select>
+        <button class="ctl end" id="endBtn" hidden><span class="ms">call_end</span><span>End</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="card lat">
+      <div class="row sp"><h3>Response latency</h3><span class="sm">you stop speaking → Aarogya's first sound</span></div>
+      <div class="row big"><b id="latNow">–</b><span class="sm">ms this turn</span><span class="gap"></span><span class="sm">median</span><b id="latMed">–</b><span class="sm">p90</span><b id="latP90">–</b></div>
+      <div class="bars" id="bars"></div>
+      <div class="sm" id="latNote">Interruptions: <b id="intCount">0</b> · Turns: <b id="turnCount">0</b></div>
+    </div>
+    <div class="card">
+      <div class="row sp"><h3>Backend actions</h3><span class="sm">called by Gemini from speech</span></div>
+      <div class="log" id="log"><div class="sm empty">Tool calls appear here as the patient talks.</div></div>
+    </div>
+    <div class="card">
+      <div class="row sp"><h3>What the doctor sees</h3><span class="sm" id="docTok"></span></div>
+      <div id="brief" class="sm empty">The brief appears when the visit is booked.</div>
+    </div>
+    <div class="card">
+      <div class="row sp"><h3>Cost of this conversation</h3><span class="sm">from Gemini's token counts</span></div>
+      <div class="cost" id="cost"><span class="sm empty">Starts with the first reply.</span></div>
+    </div>
+  </section>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>

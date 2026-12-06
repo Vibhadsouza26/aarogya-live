@@ -66,3 +66,12 @@ select{font:600 13px var(--ui);border:0;border-radius:12px;height:40px;padding:0
 .brief .q{font-style:italic}.brief ul{margin:4px 0;padding-left:18px}
 .cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .cost div{background:var(--pg);border-radius:12px;padding:8px 10px}.cost b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+
+.start{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;margin-top:6px}
+.hero.small .start{display:none}
+.go,.go2{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:26px;height:50px;padding:0 20px;font:700 15px var(--ui);cursor:pointer}
+.go{background:var(--t7);color:#fff;width:100%}.go2{background:#fff;color:var(--t9);box-shadow:inset 0 0 0 1.5px var(--t7)}
+.codeRow{display:flex;gap:8px;width:100%;margin-top:6px}
+.codeRow input{flex:1;min-width:0;border:0;border-radius:26px;height:50px;padding:0 16px;font:600 15px var(--ui);background:#fff;color:#12302B;box-shadow:inset 0 0 0 1.5px #D3E3DE}
+.sm2{font-size:12px;color:#5A6F6A}
+.pill.rp i{background:var(--mg)}
