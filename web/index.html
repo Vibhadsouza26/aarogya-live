@@ -66,7 +66,11 @@ button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
   --ai:#15302B;--am:#5E716D;--al:#E2EAE7;
   position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--t0);display:flex;flex-direction:column;color:var(--ai);font-family:var(--ui)}
 .phone.tab .screen{border-radius:20px}
-.screen.doc{--t9:#1E2570;--t7:#3B47B0;--t5:#5B67D2;--t1:#E7E9FA;--t0:#F4F5FB}
+.screen.doc{--t9:#0B2E1F;--t7:#0F5C3A;--t5:#1F8A55;--t1:#E3F1E8;--t0:#F3F7F4}
+.dlive{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#0F5C3A;letter-spacing:.04em;text-transform:uppercase}.dlive i{width:7px;height:7px;border-radius:4px;background:#03A62C;box-shadow:0 0 0 4px rgba(3,166,44,.18);animation:breathe 1.6s infinite}
+.pcard{background:#fff;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 1px 2px rgba(10,40,25,.06),0 6px 16px rgba(10,40,25,.05);text-align:left;border:0;width:100%;cursor:pointer;color:inherit;font:inherit}
+.pcard.new{box-shadow:inset 0 0 0 2px #03A62C,0 6px 16px rgba(10,40,25,.06)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fgrid div{background:#fff;border-radius:12px;padding:8px 10px;font-size:13px}.fgrid span{display:block;font-size:11px;color:var(--am);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .screen.dk{background:#0C1A18;color:#fff}
 .sb{height:36px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;font:700 13px var(--ui);position:relative;z-index:2}
 .sb::after{content:"";position:absolute;left:50%;top:8px;width:96px;height:24px;margin-left:-48px;border-radius:12px;background:#0B1211}
@@ -151,7 +155,7 @@ button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .seg button{flex:1;height:40px;border:0;border-radius:12px;background:transparent;font:700 13px var(--ui);color:var(--am);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 .seg .on{background:#fff;color:var(--t9);box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .hero{background:linear-gradient(150deg,#1DB34A 0%,#03A62C 45%,#0A5A22 100%);color:#fff;border-radius:26px;padding:18px;position:relative;overflow:hidden}
-.screen.doc .hero{background:linear-gradient(150deg,#5361D6,#3B47B0 50%,#252E86)}
+.screen.doc .hero{background:linear-gradient(150deg,#1A7A4E,#0F5C3A 50%,#0A3D27)}
 .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(246,176,74,.45),transparent 70%)}
 .idc{background:linear-gradient(135deg,#1DB34A,#03A62C 45%,#0A5A22);color:#fff;border-radius:22px;padding:16px 16px 14px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(6,70,63,.3)}
 .idc::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 110% -10%,rgba(255,255,255,.07) 0 2px,transparent 2px 14px)}
@@ -297,7 +301,7 @@ const icon=(n,cls,s=20,st='')=>`<span class="ico ${cls}" style="${st}">${ic(n,s,
 const prog=(k,n=6)=>`<div class="prog">${Array.from({length:n},(_,i)=>`<i class="${i<k?'f':''}"></i>`).join('')}</div>`;
 const listen=(txt)=>{txt=txt||('Listening… '+LN());return `<div class="card" style="flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-radius:30px"><span class="mo" style="width:36px;height:36px"></span><div class="g" style="color:var(--t7)">${wave(16)}</div><span class="sm" style="font-weight:700">${txt}</span></div>`};
 const tabs=a=>`<div class="tabs"><button class="tb ${a==='home'?'on':''}" data-go="G1">${ic('home',22)}Home</button><button class="tb ${a==='visits'?'on':''}" data-go="M1">${ic('cal',22)}Visits</button><button class="tmic" data-go="A1" aria-label="Talk to Aarogya">${ic('mic',24,2.2)}</button><button class="tb ${a==='rec'?'on':''}" data-go="M2">${ic('file',22)}Records</button><button class="tb ${a==='me'?'on':''}" data-go="M4">${ic('user',22)}Me</button></div>`;
-const dtabs=a=>`<div class="tabs"><button class="tb ${a==='today'?'on':''}" data-go="DB1">${ic('cal',22)}Today</button><button class="tb ${a==='pts'?'on':''}" data-go="DE4">${ic('users',22)}Patients</button><button class="tb ${a==='al'?'on':''}" data-go="DE1">${ic('bell',22)}Alerts<span class="bd">1</span></button><button class="tb ${a==='pro'?'on':''}" data-go="DA2">${ic('user',22)}Profile</button></div>`;
+const dtabs=a=>`<div class="tabs"><button class="tb ${a==='today'?'on':''}" data-go="DB1">${ic('cal',22)}Today</button><button class="tb ${a==='pts'?'on':''}" data-go="DE4">${ic('users',22)}Patients</button><button class="tb ${a==='al'?'on':''}" data-go="DE1">${ic('bell',22)}Alerts<span class="bd">${1+CL.alerts.length}</span></button><button class="tb ${a==='pro'?'on':''}" data-go="DA2">${ic('user',22)}Profile</button></div>`;
 function qr(seed,px=110,fg='#0A2E14'){const n=25;let s=seed;const r=()=>{s=(s*9301+49297)%233280;return s/233280};let o='';const fin=(x,y)=>{o+=`<rect x="${x}" y="${y}" width="7" height="7" fill="${fg}"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="${fg}"/>`};for(let y=0;y<n;y++)for(let x=0;x<n;x++){const f=(x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);if(!f&&r()>.5)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${fg}"/>`}fin(0,0);fin(n-7,0);fin(0,n-7);return `<svg width="${px}" height="${px}" viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges" aria-label="QR code"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/>${o}</svg>`}
 function map(h=150,pins=[],route=false,meAt=null){return `<div class="map" style="height:${h}px"><svg viewBox="0 0 324 ${h}" preserveAspectRatio="none"><rect width="324" height="${h}" fill="#E3F1E6"/><rect x="18" y="14" width="60" height="40" rx="8" fill="#D3EBD8"/><rect x="170" y="${h-56}" width="70" height="42" rx="8" fill="#D3EBD8"/><ellipse cx="275" cy="${h*.28}" rx="34" ry="20" fill="#CFE3F3"/><path d="M-10 ${h*.66} C90 ${h*.55} 160 ${h*.86} 334 ${h*.48}" stroke="#fff" stroke-width="11" fill="none"/><path d="M104 -10 L128 ${h+10}" stroke="#fff" stroke-width="8"/><path d="M236 -10 C214 ${h*.4} 262 ${h*.6} 244 ${h+10}" stroke="#fff" stroke-width="7" fill="none"/><path d="M-10 ${h*.22} L334 ${h*.3}" stroke="#F7F3E6" stroke-width="5"/>${route?`<path d="M70 ${h*.72} C120 ${h*.62} 160 ${h*.45} 220 ${h*.32}" stroke="#03A62C" stroke-width="4.5" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/>`:''}</svg>${meAt?`<span class="me-dot" style="left:${meAt[0]}%;top:${meAt[1]}%"></span>`:''}${pins.map(p=>`<span class="pin" style="left:${p[0]}%;top:${p[1]}%"><b>${p[3]?ic('star',10,0,'#E8961E'):''}${p[2]}</b><i style="background:${p[4]||'#03A62C'}"></i></span>`).join('')}</div>`}
 const idCard=(sz='')=>`<div class="idc"><div class="row sp" style="align-items:flex-start"><div style="display:flex;flex-direction:column;gap:10px"><div class="row" style="gap:7px"><span class="mo" style="width:22px;height:22px"></span><span class="lab">Aarogya ID</span></div><div class="num">AR 4821 7730</div><div><b style="font-size:15px" data-nt>${PN()}</b><div style="font-size:12px;opacity:.85"><span>${S.profile?.age||34}</span>${S.sex?` · <span>${S.sex}</span>`:''} · <span>Speaks ${LN()}</span></div></div></div><div class="qr">${qr(77,sz==='big'?96:78)}</div></div></div>`;
@@ -447,16 +451,16 @@ ${bar('',{back:false})}
   </div>
  </div>
 </div>
-<div class="foot">${A('Save to my photos','save','s','dl')}${B('Continue','O9')}</div>`,{act:{save:v=>toast(v,'Saved to your photos')},enter:v=>{later(()=>{v.querySelector('#o8w').style.display='none';v.querySelector('#o8c').classList.remove('wait');v.querySelector('#o8c').classList.add('fadein')},1300)}});
+<div class="foot">${A('Save to my photos','save','s','dl')}${B('Continue','G1')}</div>`,{act:{save:v=>toast(v,'Saved to your photos')},enter:v=>{later(()=>{v.querySelector('#o8w').style.display='none';v.querySelector('#o8c').classList.remove('wait');v.querySelector('#o8c').classList.add('fadein')},1300)}});
 
-add('O9','O',"Linked to a hospital?","This is where the two modes split. Scanning a hospital QR (from the desk, a poster or a bill) turns on linked mode, so that hospital's doctors come first. Skipping turns on open mode, where Aarogya finds the best-rated hospitals nearby. The \"Hospital-linked\" switch at the top does the same thing.",()=>`
-${bar('',{back:false})}
+add('O9','O',"Link a hospital","Reached from Home, not during setup. This is where the two modes split. Scanning a hospital QR (from the desk, a poster or a bill) turns on linked mode, so that hospital's doctors come first. Skipping turns on open mode, where Aarogya finds the best-rated hospitals nearby. The \"Hospital-linked\" switch at the top does the same thing.",()=>`
+${bar('')}
 <div class="scr" style="gap:14px">
  <h2 class="h2">Did a hospital give you Aarogya?</h2>
  <p class="p">Some hospitals put a QR code at the front desk or on your bill.</p>
  <button class="card lib ${S.linked?'sel':''}" data-act="link" data-l="1" style="flex-direction:row;align-items:center;gap:12px">${icon('qr','i-mint')}<div class="g"><b>Yes, scan the hospital's QR</b><div class="sm">You'll see that hospital's doctors first</div></div>${ic('chev',18)}</button>
  <button class="card lib ${!S.linked?'sel':''}" data-act="link" data-l="0" style="flex-direction:row;align-items:center;gap:12px">${icon('pin','i-sky')}<div class="g"><b>No, find doctors near me</b><div class="sm">Aarogya finds the best-rated hospitals nearby</div></div>${ic('chev',18)}</button>
- <div class="card warm" style="flex-direction:row;gap:10px">${ic('spark',18,2,'#A0640B')}<span class="sm" style="color:#6B4100">You can link a hospital later from Home. Your Aarogya ID works everywhere either way.</span></div>
+ <div class="card warm" style="flex-direction:row;gap:10px">${ic('spark',18,2,'#A0640B')}<span class="sm" style="color:#6B4100">Your Aarogya ID works at every hospital either way.</span></div>
 </div>`,{act:{link:(v,el)=>{if(el.dataset.l!=='1'){setLinked(false);go('G1');return}
  v.insertAdjacentHTML('beforeend',`<div class="scan fadein"><div style="font-weight:700">Point at the hospital's Aarogya QR</div><div class="fr"><div class="ln"></div></div><div class="sm" style="color:#B9CCC8">It's at the front desk, on posters, or on your bill</div><button class="lnk" style="color:#fff" data-act="cancel">Cancel</button></div>`);
  later(()=>{const sc=v.querySelector('.scan');if(!sc)return;sc.innerHTML=`<span style="display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--t7);color:#fff">${ic('check',36,2.8)}</span><h2 class="h2" style="color:#fff">Linked to Sanjeevani Hospital</h2><div class="sm" style="color:#B9CCC8">Madhapur · You'll see their doctors first</div><div style="width:100%;margin-top:10px">${B('Continue','','p')}</div>`;sc.querySelector('.btn').dataset.act='home'},1800)},
@@ -478,6 +482,7 @@ add('G1','G',"Home","Home is built around one action: the big Talk card and the 
   <button class="card lib" data-go="M2" style="gap:10px">${icon('file','i-sky')}<b style="font-size:14px">Reports</b></button>
   <button class="card lib" data-go="M3" style="gap:10px">${icon('users','i-lav')}<b style="font-size:14px">Family</b></button>
  </div>
+ ${S.linked?'':`<button class="card lib" data-go="O9" style="flex-direction:row;align-items:center;gap:10px;box-shadow:inset 0 0 0 1.5px var(--al);background:transparent">${icon('qr','i-mint',16,'width:32px;height:32px;border-radius:10px')}<div class="g"><b style="font-size:13.5px">Got Aarogya from a hospital?</b><div class="sm">Scan its QR to see its doctors first</div></div>${ic('chev',18)}</button>`}
  <button class="card red lib" data-go="H1" style="flex-direction:row;align-items:center;gap:10px;color:#A2241B">${ic('phone',18,2.2)}<b class="g" style="font-size:14px">Emergency? Call 108</b>${ic('chev',18)}</button>
 </div>
 ${tabs('home')}`,{act:{ntf:v=>{v.insertAdjacentHTML('beforeend',`<div class="ov fadein" data-act="closeov"><div class="sheet" data-act="noop"><div class="grab"></div><div class="row sp"><h2 class="h2">Updates</h2><button class="lnk" data-act="closeov">Close</button></div>
@@ -510,7 +515,7 @@ function liveStart(v){
  const whenQuiet=f=>{const t=()=>AarogyaLive.isSpeaking()?setTimeout(t,250):f();setTimeout(t,400)};
  const anim=()=>{const o=orbEl();if(!o||cur!=='A1')return;o.querySelector('span').style.transform=`scale(${1+AarogyaLive.level()*.18})`;requestAnimationFrame(anim)};
  S.lb=null;S.le=null;
- AarogyaLive.start({onEvent:(t,m)=>{
+ AarogyaLive.start({lang:S.lang,profile:S.profile||null,onEvent:(t,m)=>{
   if(cur!=='A1'&&!S.liveFinishing)return;
   switch(t){
    case 'status':st('Connecting to Gemini Live…');break;
@@ -1054,31 +1059,46 @@ ${bar('Almost there',{right:prog(3,3).replace('class="prog"','class="prog" style
 </div>
 <div class="foot">${B('Try a sample patient brief','DB3','p','play')}${B('Go to Today','DB1','s')}</div>`,{cls:'doc'});
 
-add('DB1','DB',"Today","Video and OPD patients in one timeline. Each row shows the problem and status, the next patient is highlighted, and the availability switch is always in reach.",()=>`
-<div class="scr" style="gap:12px;padding-top:6px">
- <div class="row sp"><div><div class="sm">Sunday, 6 Dec</div><b style="font-size:21px">Good evening, Dr. Anitha</b></div><div class="row" style="gap:6px"><span class="sm">Available</span>${tg(true)}</div></div>
- <div class="row" style="gap:8px">${[['9','patients'],['2','waiting'],['1','alert']].map(([a,b],i)=>`<div class="card g" style="padding:10px 12px;gap:0;${i===2?'background:var(--rd1);box-shadow:none':''}"><b style="font-size:22px">${a}</b><span class="sm">${b}</span></div>`).join('')}</div>
- <div class="seg"><button class="on">All</button><button>Video</button><button>OPD</button></div>
+add('DB1','DB',"Today (live)","Live: bookings and emergencies made by patients talking to Aarogya appear here within seconds, each with its brief. Red flags sit at the very top. Below is the rest of today's OPD list.",()=>{
+ const al=CL.alerts[0];const q=CL.queue;
+ return `<div class="scr" style="gap:12px;padding-top:6px">
+ <div class="row sp" style="align-items:flex-start"><div><div class="sm">Sunday, 6 Dec · OPD Room 204</div><b style="font-size:21px;letter-spacing:-.01em">Good evening, Dr. Anitha</b></div><div class="row" style="gap:6px"><span class="sm">Available</span>${tg(true)}</div></div>
+ ${al?`<button class="pcard" data-go="DE1" style="background:#FFF1EF;box-shadow:inset 0 0 0 2px var(--rd)"><div class="row sp"><span class="tag r">${ic('alert',12,2)} Emergency reported</span><span class="sm">${ago(al.at)}</span></div><b style="color:#7A1C14">${H(pname(al))}: ${H(al.reported)}</b><span class="sm" style="color:#7A1C14">Told to call 108 · you are alerted · ${H(LNM[al.language]||'')}</span></button>`:''}
+ <div class="row" style="gap:8px">${[[q.length,'from Aarogya today'],[2,'waiting'],[CL.alerts.length,'alerts']].map(([a,b],k)=>`<div class="card g" style="padding:10px 12px;gap:0;${k===2&&a?'background:var(--rd1);box-shadow:none':''}"><b style="font-size:22px">${a}</b><span class="sm">${b}</span></div>`).join('')}</div>
+ <div class="row sp"><b style="font-size:14px">New from Aarogya</b><span class="dlive"><i></i>Live</span></div>
+ ${q.length?q.map(b=>{const fresh=Date.now()-new Date(b.at)<10*60000;return `<button class="pcard ${fresh?'new':''}" data-act="open" data-id="${H(b.id)}"><div class="row" style="gap:10px">${av(initials(pname(b)),150,38)}<div class="g"><div class="row sp"><b>${H(pname(b))}${b.patient?.age?', '+H(b.patient.age):''}</b><span class="sm">${ago(b.at)}</span></div><div class="sm">${H(LNM[b.language]||'')}${b.history?' · seen before':''}</div></div></div><b style="font-size:15px">${H(b.complaint)}</b><div class="row sp"><span class="sm">${b.mode==='video'?ic('video',13,2)+' Video':ic('hosp',13,2)+' Clinic'} · ${H(b.time)} · ${H(b.token)}</span><span class="tag t">${ic('play',10)} Brief</span></div></button>`}).join(''):`<div class="card" style="box-shadow:inset 0 0 0 1.5px var(--al);background:transparent;gap:4px"><b style="font-size:14px">Waiting for patients</b><span class="sm">When a patient talks to Aarogya and books, they appear here with a brief, live. Try it: switch to the Patient app and tap Talk.</span></div>`}
+ <b style="font-size:14px;margin-top:4px">Later today</b>
  <div class="slot" style="opacity:.6"><b>5:40</b><div class="g"><b>Lakshmi, 52</b><div class="sm">OPD · BP review</div></div><span class="sm">Done</span></div>
- <button class="slot lib" data-go="DB3" style="box-shadow:inset 0 0 0 2px var(--t7)"><b>6:00</b><div class="g"><b>Ravi Kumar, 34</b><div class="sm">Video · fever and cold, 2 days</div><span class="tag t" style="margin-top:5px">${ic('play',10)} Brief ready</span></div><span class="tag l">Next</span></button>
  <button class="slot lib" data-go="DD1"><b>6:30</b><div class="g"><b>Farah, 29</b><div class="sm">OPD · headache, 3 days</div></div><span class="tag t">Checked in</span></button>
  <div class="slot"><b>7:00</b><div class="g"><b>Suresh, 41</b><div class="sm">OPD · not arrived yet</div></div></div>
 </div>
-${dtabs('today')}`,{cls:'doc'});
+${dtabs('today')}`},{cls:'doc',enter:()=>pollClinic(),act:{open:(v,el)=>{S.docSel=el.dataset.id;go('DB3')}}});
 
 add('DB2','DB',"New booking","Every booking arrives with its brief, including the ones Aarogya booked by phone. The doctor can listen straight from the notification.",()=>`
 <div class="view"><div class="scr" style="filter:blur(2px);opacity:.6"><b style="font-size:21px">Good evening, Dr. Anitha</b><div class="card" style="height:70px"></div><div class="card" style="height:70px"></div><div class="card" style="height:70px"></div></div>
 <div class="ov fadein" style="align-items:flex-start;padding:10px"><div class="card" style="width:100%;gap:8px;border-radius:22px"><div class="row" style="gap:8px"><span class="mo" style="width:22px;height:22px"></span><span class="sm"><b>New booking</b> · via Aarogya · now</span></div><b style="font-size:16px">Ravi Kumar, 34 · Video 6:00 PM</b><span class="sm">"Fever and cold, 2 days, 101°F." No danger signs · speaks Telugu</span><div class="row" style="margin-top:4px">${B('Hear brief','DB3','p sm2','play')}${B('Later','DB1','s sm2')}</div></div></div></div>`,{cls:'doc'});
 
-add('DB3','DB',"Patient brief","The doctor can listen first: a 30-second spoken brief that highlights the sentence currently playing. Key facts, the patient's own words and shared history follow. Then one action to start.",()=>`
-${bar('Ravi Kumar, 34 · M',{sub:'AR 4821 7730 · speaks Telugu',right:'<span class="tag l">Video 6:00</span>'})}
+add('DB3','DB',"Patient brief (live)","The brief for a real booking: tap play and Gemini Live reads a 30-second summary aloud in the same voice. Red flags first, then the facts the scribe took from the patient's own words, their quote in their language, and history from the lookup.",()=>{
+ const b=selBrief();
+ if(!b)return `${bar('Patient brief')}<div class="scr" style="justify-content:center;gap:10px"><div class="card c" style="gap:6px"><b>No bookings yet</b><span class="sm">Talk to Aarogya in the Patient app to create one.</span></div></div>`;
+ const p=b.patient||{};const groups={};(b.record||[]).forEach(f=>{(groups[f.kind]=groups[f.kind]||[]).push(f.en)});
+ const facts=Object.keys(KLAB).filter(k=>groups[k]).map(k=>`<div><span>${KLAB[k]}</span>${H(groups[k].join(', '))}</div>`).join('')||(b.facts||[]).map(x=>`<div>${H(x)}</div>`).join('');
+ return `${bar(H(pname(b))+(p.age?', '+H(p.age):''),{sub:`${H(LNM[b.language]||'')} · token ${H(b.token)}`,right:`<span class="tag l">${b.mode==='video'?'Video':'Clinic'} ${H(b.time)}</span>`})}
 <div class="scr" style="gap:10px">
- <div class="card" style="gap:10px"><div class="row"><button class="ib" data-act="pb" style="background:var(--t7);color:#fff" aria-label="Play brief">${ic('play',18)}</button><div class="g" style="color:var(--t7)" id="pbw">${wave(26,'still')}</div><span class="sm">0:30</span></div><span style="font-size:14px;line-height:1.45"><b style="background:var(--t1);border-radius:4px;padding:0 2px">Ravi has had a fever and cold for two days. He measured 101°F.</b> Body pain and a mild cough. No breathing trouble. No BP or diabetes. No medicines yet.</span></div>
- <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${[['Fever','101°F'],['Since','2 days'],['Cough','Mild'],['BP / sugar','None'],['Medicines','None'],['Allergies','None']].map(([a,b])=>`<div class="fact">${a}<b>${b}</b></div>`).join('')}</div>
- <div class="card" style="gap:4px"><span class="sm" style="font-weight:700">In his words</span><span class="te" style="font-size:14px">"రెండు రోజుల నుంచి జ్వరం, జలుబు."</span><span class="sm">Fever and cold for two days</span></div>
- <div class="card" style="gap:4px"><span class="sm" style="font-weight:700">History (shared by Ravi)</span><span style="font-size:14px">Mar 2026 · viral fever · City Clinic</span></div>
+ <div class="hero" style="display:flex;flex-direction:column;gap:10px;padding:14px">
+  <div class="row" style="gap:10px"><button class="ib" data-act="hear" style="background:#fff;color:#0F5C3A" aria-label="Hear brief">${ic('play',20)}</button><div class="g"><b style="font-size:15px">Hear the 30-second brief</b><div id="hbS" style="font-size:12px;opacity:.85">Read aloud by Gemini Live</div></div>${wave(14,'still','#fff')}</div>
+  <div id="hbT" style="font-size:13.5px;line-height:1.45;opacity:.95"><b>${H(b.complaint)}</b></div>
+ </div>
+ <div class="card" style="flex-direction:row;gap:10px;align-items:center;padding:10px 14px">${ic('shield',18,2,'#0F5C3A')}<span style="font-size:13.5px"><b>No red flags reported.</b> Aarogya checked every turn.</span></div>
+ <div class="fgrid">${facts}</div>
+ ${b.quote?`<div class="card" style="gap:4px"><span class="sm" style="font-weight:700">In their words · ${H(LNM[b.language]||'')}</span><span style="font-size:14px">“${H(b.quote)}”</span></div>`:''}
+ <div class="card" style="gap:4px"><span class="sm" style="font-weight:700">History</span><span style="font-size:13.5px">${b.history?H((b.history.visits||[]).map(v=>v.date.slice(0,7)+' · '+v.note+' · '+v.where).join('; '))+'<br><span class="sm">'+H([...(b.history.conditions||[]),...(b.history.allergies||[]).map(a=>'allergies: '+a)].join(' · '))+'</span>':'No earlier visits on record'}</span></div>
 </div>
-<div class="foot">${B('Start video call','DC1','p','video')}</div>`,{cls:'doc',act:{pb:(v,el)=>{const w=v.querySelector('#pbw .wave');const on=w.classList.toggle('still');el.innerHTML=ic(on?'play':'pause',18)}}});
+<div class="foot">${b.mode==='video'?B('Start video call','DC1','p','video'):B('Call in to Room 204','DD2','p','vol')}</div>`},{cls:'doc',enter:v=>{const b=selBrief();if(b)fetch('/api/brief-text?id='+encodeURIComponent(b.id)).then(r=>r.json()).then(j=>{const t=v.querySelector('#hbT');if(t&&j.text)t.textContent=j.text})},act:{hear:async(v,el)=>{const b=selBrief();if(!b)return;const st=v.querySelector('#hbS');const w=v.querySelector('.hero .wave');
+  if(S.briefAudio&&!S.briefAudio.paused){S.briefAudio.pause();el.innerHTML=ic('play',20);w?.classList.add('still');return}
+  st.textContent='Preparing the brief…';el.innerHTML=ic('pause',20);
+  const a=new Audio('/api/brief-audio?id='+encodeURIComponent(b.id));S.briefAudio=a;
+  a.onplaying=()=>{st.textContent='Playing · Gemini Live';w?.classList.remove('still')};a.onended=()=>{st.textContent='Read aloud by Gemini Live';el.innerHTML=ic('play',20);w?.classList.add('still')};a.onerror=()=>{st.textContent='Could not load the audio';el.innerHTML=ic('play',20)};a.play().catch(()=>{})}}});
 
 add('DC1','DC',"Waiting for the patient","The doctor's view before the call starts: own camera, the brief one tap away, and a phone-call fallback if video won't connect.",()=>`
 ${bar('Ravi Kumar, 34')}
@@ -1164,15 +1184,15 @@ ${bar('Before Farah leaves')}
 </div>
 <div class="foot">${B('Review summary and prescription','DC3')}</div>`,{cls:'doc'});
 
-add('DE1','DE',"Alerts","Split into \"Needs you\" and \"For your information\", so the doctor isn't flooded. Only real problems reach the top, and here that's Ravi from his day-3 call (screen F3).",()=>`
-${bar('Alerts',{back:false})}
+add('DE1','DE',"Alerts (live)","Emergencies raised by Aarogya during a patient conversation appear here at once, in red, with what the patient reported. Below them, care-call alerts and patients doing fine.",()=>`
+${bar('Alerts',{back:false,right:'<span class="dlive"><i></i>Live</span>'})}
 <div class="scr" style="gap:10px">
- <div class="seg"><button class="on">Needs you · 1</button><button>FYI · 4</button></div>
- <button class="card lib red" data-go="DE2" style="gap:6px"><div class="row sp"><b>Ravi Kumar, 34</b><span class="sm">2 min ago</span></div><span style="font-size:14px;color:#7A1C14">Day 3 · fever still 101°F · missed 1 dose</span><span class="tag" style="background:#fff;color:#7A1C14">From care call</span></button>
+ ${CL.alerts.map(a=>`<div class="pcard" style="background:#FFF1EF;box-shadow:inset 0 0 0 2px var(--rd);cursor:default"><div class="row sp"><span class="tag r">${ic('alert',12,2)} Emergency</span><span class="sm">${ago(a.at)}</span></div><b style="color:#7A1C14">${H(pname(a))}</b><span style="font-size:14px;color:#7A1C14">${H(a.reported)}</span><span class="sm" style="color:#7A1C14">Patient shown the 108 screen · ${H(LNM[a.language]||'')}</span><div class="row" style="margin-top:4px">${B('Call patient','','d sm2','phone')}${B('Mark handled','','s sm2','check')}</div></div>`).join('')}
+ <button class="card lib red" data-go="DE2" style="gap:6px"><div class="row sp"><b>Ravi Kumar, 34</b><span class="sm">care call · day 3</span></div><span style="font-size:14px;color:#7A1C14">Fever still 101°F · missed 1 dose</span><span class="tag" style="background:#fff;color:#7A1C14">From care call</span></button>
  <div class="sm" style="font-weight:700;margin-top:4px">Doing fine</div>
  <div class="card" style="gap:0"><div class="li">${av('LK',20,36)}<div class="g"><b>Lakshmi, 52</b><div class="sm">BP doses on track</div></div><span style="color:var(--t7)">${ic('check',18,2.4)}</span></div><div class="li">${av('FA',330,36)}<div class="g"><b>Farah, 29</b><div class="sm">Blood test done</div></div><span style="color:var(--t7)">${ic('check',18,2.4)}</span></div></div>
 </div>
-${dtabs('al')}`,{cls:'doc'});
+${dtabs('al')}`,{cls:'doc',enter:()=>pollClinic()});
 
 add('DE2','DE',"Alert detail","The evidence (his voice, the dose record, the prescription) with three clear choices.",()=>`
 ${bar('Ravi Kumar, 34',{sub:'AR 4821 7730'})}
@@ -1213,6 +1233,19 @@ ${bar('Ravi Kumar, 34 · M',{sub:'AR 4821 7730 · speaks Telugu'})}
  <div class="card tint" style="flex-direction:row;gap:10px;align-items:center">${ic('lock',18,2)}<span class="sm" style="color:var(--t9)">You see other doctors' visits only when Ravi shares them.</span></div>
 </div>
 <div class="foot">${B('Send a message through Aarogya','','s','vol')}</div>`,{cls:'doc'});
+
+
+/* ---------- doctor app: live clinic data (bookings and emergencies made by patients talking to Aarogya) ---------- */
+const H=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CL={queue:[],alerts:[],sig:''};
+const LNM={'hi-IN':'Hindi','te-IN':'Telugu','kn-IN':'Kannada','ta-IN':'Tamil','en-IN':'English','mr-IN':'Marathi','bn-IN':'Bengali','ml-IN':'Malayalam','gu-IN':'Gujarati','pa-IN':'Punjabi','ur-IN':'Urdu'};
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));return m<1?'just now':m===1?'1 min ago':m<60?m+' min ago':Math.round(m/60)+' h ago'};
+const pname=b=>(b.patient&&(b.patient.name_latin||b.patient.name))||'New patient';
+const initials=n=>String(n).split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase();
+async function pollClinic(){try{const j=await fetch('/api/clinic').then(r=>r.json());const sig=JSON.stringify([j.queue.map(x=>x.id),j.alerts.map(x=>x.id)]);if(sig!==CL.sig){CL.queue=j.queue;CL.alerts=j.alerts;CL.sig=sig;if(['DB1','DE1','DB3'].includes(cur))rerender()}}catch(e){}}
+setInterval(()=>{if(S.app==='D')pollClinic()},3000);pollClinic();
+const selBrief=()=>CL.queue.find(x=>x.id===S.docSel)||CL.queue[0]||null;
+const KLAB={problem:'Problem',where:'Where',since:'Since',severity:'How bad',worse:'Worse with',better:'Better with',other_symptoms:'Also',tried:'Tried',history:'History',allergy:'Allergy',reports:'Reports'};
 
 /* ---------- engine ---------- */
 const $=s=>document.querySelector(s);

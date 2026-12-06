@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
 import { openLive, pick } from './live.js';
-import { systemInstruction, onboardingInstruction } from './prompt.js';
+import { systemInstruction, onboardingInstruction, sessionContext } from './prompt.js';
 import { toolDeclarations, onboardingTools, runTool, clinic, applyScribe, intakeOf } from './tools.js';
 import { scribe } from './scribe.js';
 
@@ -23,7 +23,34 @@ const latencies = [];
 app.post('/api/latency', (q, r) => { const x = { ms: Number(q.body?.ms), noise: Number(q.body?.noise || 0), at: Date.now() }; if (x.ms > 0) { latencies.push(x); console.log(`[latency] ${x.ms} ms noise=${x.noise}`); } r.json({ ok: true }); });
 app.get('/api/latency', (_q, r) => r.json(latencies));
 app.get('/api/health', (_q, r) => r.json({ ok: true, model: config.model, location: config.location }));
-app.get('/api/clinic', (_q, r) => r.json({ queue: clinic.queue, alerts: clinic.alerts }));
+app.get('/api/clinic', (_q, r) => r.json({ queue: [...clinic.queue].reverse(), alerts: [...clinic.alerts].reverse() }));
+
+// The doctor's spoken brief: Gemini Live reads a short English summary aloud (same Kore voice). Cached per booking.
+const LANG_EN = { 'hi-IN': 'Hindi', 'te-IN': 'Telugu', 'kn-IN': 'Kannada', 'ta-IN': 'Tamil', 'en-IN': 'English', 'mr-IN': 'Marathi', 'bn-IN': 'Bengali', 'ml-IN': 'Malayalam', 'gu-IN': 'Gujarati', 'pa-IN': 'Punjabi', 'ur-IN': 'Urdu' };
+export function briefText(b) {
+  const p = b.patient || {}; const who = p.name_latin || p.name || 'The patient';
+  const facts = [...new Set([...(b.facts || []), ...(b.record || []).map((f) => f.en)])].slice(0, 7);
+  const hist = b.history?.visits?.length ? ` Earlier: ${b.history.visits.map((v) => v.note).join('; ')}. Known: ${[...(b.history.conditions || []), ...(b.history.allergies || []).map((a) => 'allergies ' + a)].join(', ')}.` : ' No earlier visits on record.';
+  return `${who}${p.age ? ', ' + p.age : ''}. Speaks ${LANG_EN[b.language] || 'English'}. Booked by Aarogya for a ${b.mode === 'video' ? 'video consult' : 'clinic visit'} at ${b.time}, token ${b.token}. Main complaint: ${b.complaint}. ${facts.join('. ')}. No red flags reported.${hist}`;
+}
+const audioCache = new Map();
+app.get('/api/brief-audio', async (q, r) => {
+  const b = clinic.queue.find((x) => x.id === q.query.id); if (!b) return r.status(404).end();
+  if (audioCache.has(b.id)) return r.type('audio/wav').send(audioCache.get(b.id));
+  try {
+    const chunks = []; let done = false;
+    const s = await openLive({ systemInstruction: 'You read short clinical briefs aloud to a doctor. Read the text you are given exactly as written, calmly and clearly, at a steady pace, with a natural Indian English accent. Add nothing.', tools: [], handlers: { onMessage: (m) => { const sc = pick(m, 'serverContent'); if (sc) { for (const p of sc.modelTurn?.parts || []) if (p.inlineData?.data) chunks.push(Buffer.from(p.inlineData.data, 'base64')); if (sc.turnComplete && chunks.length) done = true; } } } });
+    s.sendText(briefText(b));
+    for (let i = 0; i < 100 && !done; i++) await new Promise((res) => setTimeout(res, 200));
+    s.close();
+    const pcm = Buffer.concat(chunks); const h = Buffer.alloc(44);
+    h.write('RIFF', 0); h.writeUInt32LE(36 + pcm.length, 4); h.write('WAVE', 8); h.write('fmt ', 12); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(24000, 24); h.writeUInt32LE(48000, 28); h.writeUInt16LE(2, 32); h.writeUInt16LE(16, 34); h.write('data', 36); h.writeUInt32LE(pcm.length, 40);
+    const wav = Buffer.concat([h, pcm]); audioCache.set(b.id, wav);
+    console.log(`[brief] ${b.token} audio ${(pcm.length / 48000).toFixed(1)} s`);
+    r.type('audio/wav').send(wav);
+  } catch (e) { console.error('[brief] failed', e.message); r.status(500).end(); }
+});
+app.get('/api/brief-text', (q, r) => { const b = clinic.queue.find((x) => x.id === q.query.id); r.json({ text: b ? briefText(b) : '' }); });
 app.get('/api/config', (_q, r) => r.json({ model: config.model, location: config.location, price: config.price, usdInr: config.usdInr }));
 
 const server = http.createServer(app);
@@ -53,12 +80,13 @@ wss.on('connection', async (browser, req) => {
   const voice = url.searchParams.get('voice') || config.voice;
   const onboard = url.searchParams.get('mode') === 'onboard';
   const appLang = (url.searchParams.get('lang') || 'en').slice(0, 2);
+  let profile = null; try { profile = JSON.parse(url.searchParams.get('p') || 'null'); } catch {}
   const send = (o) => { R('e', o); return browser.readyState === 1 && browser.send(JSON.stringify(o)); };
   let live;
   const t0 = Date.now();
   try {
     live = await openLive({
-      systemInstruction: onboard ? onboardingInstruction(appLang) : systemInstruction(),
+      systemInstruction: onboard ? onboardingInstruction(appLang) : systemInstruction() + sessionContext({ lang: appLang, profile }),
       tools: onboard ? onboardingTools : toolDeclarations,
       voice,
       handlers: {

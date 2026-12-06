@@ -61,3 +61,15 @@ Then call save_profile with everything. After it returns, always speak: first th
 Always speak with a natural Indian accent and Indian intonation, in every language, including English: sound like a warm, experienced nurse at an Indian hospital, never American or British. Say numbers, times and names the way people in India say them.
 Keep every turn to one or two short sentences. Never assume their gender from their name or voice; in gendered languages use phrasing that does not depend on it until they tell you. Your own voice is a woman's: feminine forms for yourself.`;
 }
+
+// Per-session context appended AFTER the fixed instructions (keeps the long prefix identical across sessions).
+export function sessionContext({ lang, profile } = {}) {
+  const L = LNAME[(lang || '').slice(0, 2)];
+  const parts = [];
+  if (L) parts.push(`The patient chose ${L} in the app. Start in ${L} and keep to it; switch only if they clearly speak another language.`);
+  if (profile && (profile.name || profile.age || profile.sex)) {
+    const sex = profile.sex === 'male' ? 'male' : profile.sex === 'female' ? 'female' : null;
+    parts.push(`From setup (already known, do not ask again): name ${profile.name || 'not given'}${profile.age ? ', age ' + profile.age : ''}${sex ? ', ' + sex : ''}.${sex ? ` Use ${sex} verb forms for the patient where the language needs them.` : ''} You still need their mobile number for their records.`);
+  }
+  return parts.length ? `\n\n# This patient\n${parts.join('\n')}` : '';
+}

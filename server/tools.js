@@ -98,6 +98,7 @@ export function runTool(sessionId, name, args = {}) {
     case 'lookup_patient': {
       const digits = String(args.phone || '').replace(/\D/g, '').slice(-10);
       const rec = PAST[digits];
+      intake.history = rec || null;
       return rec ? { status: 'ok', retryable: false, message: 'found earlier visits', ...rec } : { status: 'ok', retryable: false, message: 'no earlier visits on record' };
     }
     case 'book_visit': {
@@ -107,7 +108,7 @@ export function runTool(sessionId, name, args = {}) {
       const token = `${doc.prefix}-${String(clinic.tokens[doc.prefix]).padStart(3, '0')}`;
       const time = nextSlot(args.mode);
       const ahead = clinic.queue.filter((q) => q.department === dept).length + 2;
-      const brief = { token, department: dept, doctor: doc.name, mode: args.mode, time, complaint: args.complaint_en, facts: args.key_facts_en || [], record: intake.facts.map((f) => f.text_en), quote: args.patient_quote || '', patient: { ...intake.patient }, language: intake.language, at: new Date().toISOString() };
+      const brief = { id: `${sessionId}-${token}`, token, department: dept, doctor: doc.name, mode: args.mode, time, complaint: args.complaint_en, facts: args.key_facts_en || [], record: intake.facts.map((f) => ({ kind: f.kind, en: f.text_en, own: f.text_patient })), quote: args.patient_quote || '', patient: { ...intake.patient }, language: intake.language, history: intake.history || null, at: new Date().toISOString(), source: 'aarogya' };
       clinic.queue.push(brief);
       return { status: 'ok', retryable: false, message: 'booked', doctor: doc.name, department: dept, time, token, where: args.mode === 'video' ? 'a video call link is sent to their phone' : doc.room, people_ahead: ahead };
     }
@@ -116,7 +117,7 @@ export function runTool(sessionId, name, args = {}) {
       return { status: 'ok', retryable: false, message: 'Profile saved. Next the user picks a voice.' };
     }
     case 'raise_emergency': {
-      const a = { reported: args.reported_en, at: new Date().toISOString(), patient: { ...intake.patient } };
+      const a = { id: `${sessionId}-em-${clinic.alerts.length}`, reported: args.reported_en, at: new Date().toISOString(), patient: { ...intake.patient }, language: intake.language };
       clinic.alerts.push(a);
       return { status: 'ok', retryable: false, message: 'Doctor on duty alerted. Emergency screen with 108 shown to the patient.' };
     }

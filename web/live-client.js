@@ -22,7 +22,7 @@
     if (rms > Math.max(0.018, L.floor * 3)) { if (!L.speaking) { L.speaking = true; L.voiceStart = now; } L.lastVoice = now; L.pendingEnd = null; }
     else if (L.speaking && now - L.lastVoice > 250) { L.speaking = false; if (L.lastVoice - L.voiceStart > 300 && !aiTalking) L.pendingEnd = L.lastVoice; }
   }
-  async function start({ code = '', onEvent, noiseLevel = 0.18, mode = '', lang = '' } = {}) {
+  async function start({ code = '', onEvent, noiseLevel = 0.18, mode = '', lang = '', profile = null } = {}) {
     stop(); L.cb = onEvent || (() => {}); L.active = true; L.noiseLevel = noiseLevel;
     L.cb('status', 'connecting');
     L.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
@@ -41,7 +41,7 @@
       setNoise(L.noiseOn);
     } catch {}
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    const ws = new WebSocket(`${proto}://${location.host}/live?code=${encodeURIComponent(code)}&mode=${mode}&lang=${lang}`); ws.binaryType = 'arraybuffer'; L.ws = ws;
+    const ws = new WebSocket(`${proto}://${location.host}/live?code=${encodeURIComponent(code)}&mode=${mode}&lang=${lang}&p=${encodeURIComponent(JSON.stringify(profile || null))}`); ws.binaryType = 'arraybuffer'; L.ws = ws;
     cap.port.onmessage = (e) => { if (ws.readyState === 1 && L.live) ws.send(e.data); };
     ws.onmessage = (e) => {
       if (typeof e.data !== 'string') return playChunk(e.data);
