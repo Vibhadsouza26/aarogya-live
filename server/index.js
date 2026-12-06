@@ -28,10 +28,13 @@ app.get('/api/clinic', (_q, r) => r.json({ queue: [...clinic.queue].reverse(), a
 // The doctor's spoken brief: Gemini Live reads a short English summary aloud (same Kore voice). Cached per booking.
 const LANG_EN = { 'hi-IN': 'Hindi', 'te-IN': 'Telugu', 'kn-IN': 'Kannada', 'ta-IN': 'Tamil', 'en-IN': 'English', 'mr-IN': 'Marathi', 'bn-IN': 'Bengali', 'ml-IN': 'Malayalam', 'gu-IN': 'Gujarati', 'pa-IN': 'Punjabi', 'ur-IN': 'Urdu' };
 export function briefText(b) {
-  const p = b.patient || {}; const who = p.name_latin || p.name || 'The patient';
-  const facts = [...new Set([...(b.facts || []), ...(b.record || []).map((f) => f.en)])].slice(0, 7);
-  const hist = b.history?.visits?.length ? ` Earlier: ${b.history.visits.map((v) => v.note).join('; ')}. Known: ${[...(b.history.conditions || []), ...(b.history.allergies || []).map((a) => 'allergies ' + a)].join(', ')}.` : ' No earlier visits on record.';
-  return `${who}${p.age ? ', ' + p.age : ''}. Speaks ${LANG_EN[b.language] || 'English'}. Booked by Aarogya for a ${b.mode === 'video' ? 'video consult' : 'clinic visit'} at ${b.time}, token ${b.token}. Main complaint: ${b.complaint}. ${facts.join('. ')}. No red flags reported.${hist}`;
+  const p = b.patient || {}; const who = p.name_latin || (/^[\x00-\x7F]+$/.test(p.name || '') ? p.name : 'The patient');
+  const LAB = { problem: 'Complaint', where: 'Where', since: 'Since', severity: 'Severity', worse: 'Worse with', better: 'Better with', other_symptoms: 'Also', tried: 'Tried', history: 'History', allergy: 'Allergy', reports: 'Reports' };
+  const g = {}; for (const f of b.record || []) (g[f.kind] ||= []).push(f.en.replace(/^(has|have|having)\s+/i, ''));
+  const lines = Object.keys(LAB).filter((k) => g[k]).map((k) => `${LAB[k]}: ${[...new Set(g[k])].join(', ')}.`);
+  const hist = b.history?.visits?.length ? ` On record: ${b.history.visits.map((v) => v.note).join('; ')}; ${[...(b.history.conditions || []), ...(b.history.allergies || []).map((a) => 'allergies ' + a)].join(', ')}.` : ' No earlier visits on record.';
+  const sex = p.sex === 'male' ? ', male' : p.sex === 'female' ? ', female' : '';
+  return `${who}${p.age ? ', ' + p.age : ''}${sex}. Speaks ${LANG_EN[b.language] || 'English'}. ${b.mode === 'video' ? 'Video consult' : 'Clinic visit'} at ${b.time}, token ${b.token}. Main complaint: ${b.complaint}. ${lines.length ? lines.join(' ') : (b.facts || []).join('. ') + '.'} No red flags reported.${hist}`;
 }
 const audioCache = new Map();
 app.get('/api/brief-audio', async (q, r) => {
@@ -81,6 +84,8 @@ wss.on('connection', async (browser, req) => {
   const onboard = url.searchParams.get('mode') === 'onboard';
   const appLang = (url.searchParams.get('lang') || 'en').slice(0, 2);
   let profile = null; try { profile = JSON.parse(url.searchParams.get('p') || 'null'); } catch {}
+  const linked = url.searchParams.get('linked') === '1';
+  intakeOf(sid).linked = linked;
   // A known patient: seed the record from setup and look up their history before the conversation starts.
   if (!onboard && profile?.phone) {
     const intake = intakeOf(sid);
@@ -93,7 +98,7 @@ wss.on('connection', async (browser, req) => {
   const t0 = Date.now();
   try {
     live = await openLive({
-      systemInstruction: onboard ? onboardingInstruction(appLang) : systemInstruction() + sessionContext({ lang: appLang, profile }),
+      systemInstruction: onboard ? onboardingInstruction(appLang) : systemInstruction() + sessionContext({ lang: appLang, profile, linked }),
       tools: onboard ? onboardingTools : toolDeclarations,
       voice,
       handlers: {

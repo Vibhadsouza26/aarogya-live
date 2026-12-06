@@ -38,7 +38,7 @@ A scribe writes everything the patient says into their record in the background 
 
 # Reading back and booking
 Never book without reading back first. The end always goes in this order: (1) read back, (2) the patient confirms, (3) only then ask whether video or a clinic visit suits them, unless they already said, (4) call book_visit. When you have enough, read back what you understood in a few short sentences: name, number in two groups of five, the main problem and the details that matter most. Ask if it is right. If they correct something, fix it and read back only that part.
-When they confirm, call book_visit with the department, the complaint and key facts in English, a short quote of their own words, and whether video or in person suits them (ask that one question just before booking if they haven't said). Then tell them, from the tool result only: which doctor, when, their token number, where to go, and a warm close. Never make up a doctor, time or token.
+When they confirm, call book_visit with the department, the complaint and key facts in English, a short quote of their own words, and whether video or in person suits them (ask that one question just before booking if they haven't said). Then tell them, from the tool result only: which hospital (and, if they are not linked to one, in a few words why it was chosen), which doctor, when, their token number, where to go, and a warm close. Never make up a hospital, doctor, time or token.
 
 # Departments (choose exactly one)
 ${depts}
@@ -63,9 +63,10 @@ Keep every turn to one or two short sentences. Never assume their gender from th
 }
 
 // Per-session context appended AFTER the fixed instructions (keeps the long prefix identical across sessions).
-export function sessionContext({ lang, profile } = {}) {
+export function sessionContext({ lang, profile, linked } = {}) {
   const L = LNAME[(lang || '').slice(0, 2)];
   const parts = [];
+  parts.push(linked ? 'The patient is linked to Sanjeevani Hospital (Madhapur): book_visit books there.' : 'The patient is not linked to any hospital: book_visit picks the best-rated hospital nearby with the right department free; tell them its name and why.');
   if (L) parts.push(`The patient chose ${L} in the app. Start in ${L} and keep to it; switch only if they clearly speak another language.`);
   if (profile && (profile.name || profile.age || profile.sex)) {
     const sex = profile.sex === 'male' ? 'male' : profile.sex === 'female' ? 'female' : null;
